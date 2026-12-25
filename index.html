@@ -1,0 +1,218 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>今天的树</title>
+<style>
+:root{--ink:#3b2b30;--acc:#d9698c;--b1:#fdeef0;--b2:#f3cfd6;--sheet:#fffaf8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink)}
+body{display:flex;flex-direction:column;background:linear-gradient(180deg,var(--b1),var(--b2) 62%);transition:background .6s}
+#stage{position:relative;flex:0 0 57%;min-height:0;touch-action:pan-y}
+#stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+#pick{position:absolute;top:max(14px,env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:2}
+#pick button{border:0;white-space:nowrap;font:500 14px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:99px;background:#ffffffa8;color:var(--ink)}
+#pick{overflow-x:auto;justify-content:safe center;padding:0 12px;scrollbar-width:none}#pick::-webkit-scrollbar{display:none}@media(max-width:480px){#pick{gap:5px}#pick button{padding:10px 11px}}
+#pick button.on{background:var(--acc);color:#fff}
+#sheet{flex:1;min-height:0;background:var(--sheet);border-radius:26px 26px 0 0;padding:18px 22px max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column}
+h1{font:600 20px/1 "Songti SC",serif;margin:0;display:flex;justify-content:space-between;align-items:baseline}
+h1 span{font:500 14px/1 "PingFang SC",sans-serif;opacity:.65}
+ul{list-style:none;margin:8px 0 0;padding:0;flex:1;overflow-y:auto}
+li{display:flex;align-items:center;gap:12px;min-height:46px;border-bottom:1px solid #0000000f;font-size:16px}
+li>span{flex:1;overflow-wrap:anywhere}
+li.done>span{opacity:.42}
+.c{width:26px;height:26px;border-radius:50%;border:1.6px solid color-mix(in srgb,var(--acc) 60%,#fff);background:none;padding:0;color:#fff;font-size:14px;line-height:1}
+.done .c{background:var(--acc);border-color:var(--acc)}
+.x{border:0;background:none;font-size:20px;color:var(--ink);opacity:.35;width:40px;height:40px}
+form{display:flex;gap:10px;padding-top:10px}
+input{flex:1;min-width:0;border:0;border-radius:14px;background:color-mix(in srgb,var(--acc) 9%,#fff);padding:0 15px;height:46px;font:16px inherit;font-family:inherit;color:var(--ink);outline-color:var(--acc)}
+form button{border:0;border-radius:14px;width:62px;background:var(--acc);color:#fff;font:500 15px inherit;font-family:inherit}
+#qr{display:none}#msg{color:#b3261e;font-size:14px;min-height:0;line-height:1.4}#msg:not(:empty){padding-top:8px}
+@media(min-width:900px){body{display:block;background:radial-gradient(circle at 36% 38%,var(--b1),var(--b2) 78%)}#stage{position:absolute;inset:0 420px 0 0}#pick{top:32px}#pick button{font-size:17px;padding:13px 22px}
+#sheet{position:absolute;right:32px;top:32px;bottom:32px;width:388px;border-radius:28px;padding:28px 26px 22px}h1{font-size:27px}li{min-height:54px;font-size:18px}
+#qr.on{display:flex;align-items:center;gap:16px;margin-top:18px;padding-top:18px;border-top:1px solid #00000012;font-size:16px;line-height:1.5}#qr svg{width:128px;height:128px;flex:none;border-radius:10px}}
+#act{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px;z-index:2}
+#act button{border:0;border-radius:99px;height:44px;padding:0 20px;font:500 16px/1 "PingFang SC",sans-serif;background:var(--acc);color:#fff;white-space:nowrap}#act button:disabled{background:#ffffffb8;color:var(--ink)}#act #lb{display:none}
+#gd{font-size:14px;opacity:.7;line-height:1.5}#gd:not(:empty){padding-top:8px}
+@media(min-width:900px){#act{bottom:34px}#act button{height:56px;padding:0 32px;font-size:20px}}
+.desk,.desk body{background:none!important;user-select:none;-webkit-user-select:none;cursor:default}.desk #pick,.desk #qr{display:none!important}.desk #stage{position:absolute;inset:0 0 50px}
+.desk #stage canvas{-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000),linear-gradient(#0000,#000 9%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.desk #act{bottom:-44px;gap:6px}.desk #act button{height:36px;padding:0 15px;font-size:14px;box-shadow:0 2px 8px #0000002e}.desk #act button:disabled{background:#fff}.desk #act #lb{display:block;background:#fff;color:var(--ink)}
+.desk #sheet{display:none;position:absolute;left:10px;right:10px;bottom:56px;height:62%;border-radius:18px;padding:16px 14px 12px;box-shadow:0 6px 24px #0000003a;z-index:3}.desk.open #sheet{display:flex}.desk h1{font-size:17px}.desk li{min-height:38px;font-size:14px;gap:9px}.desk .c{width:22px;height:22px}.desk .x{width:28px}.desk input{height:38px;font-size:14px}.desk form button{width:52px;font-size:14px}
+.top{display:flex;gap:10px;padding-top:12px}.top:empty{display:none}.top a,.top button{flex:1;text-align:center;border:1.4px solid color-mix(in srgb,var(--acc) 45%,#fff);border-radius:14px;background:none;color:var(--ink);font:500 15px/42px "PingFang SC","Microsoft YaHei",sans-serif;text-decoration:none;padding:0;cursor:pointer}.desk .top{display:none}
+li small{font-size:13px;opacity:.6;white-space:nowrap}li small.late{color:#b3261e;opacity:1}
+.pin body{background:linear-gradient(180deg,var(--b1),var(--b2))!important}
+#pick button.lk{background:#ffffff4d;border:1.4px dashed color-mix(in srgb,var(--ink) 40%,transparent)}
+.top{flex-wrap:wrap}.top a,.top button{flex:1 1 40%}.top .hot{flex-basis:100%;background:var(--acc);border-color:var(--acc);color:#fff}
+#yard{display:none;position:fixed;inset:0;z-index:5;overflow-y:auto;background:linear-gradient(180deg,var(--b1),var(--b2))}#yard.on{display:block}
+#yard header{position:sticky;top:0;z-index:2;display:flex;align-items:baseline;gap:14px;padding:max(20px,env(safe-area-inset-top)) 22px 14px;background:linear-gradient(var(--b1) 70%,transparent)}h2{font:600 24px/1.3 "Songti SC","SimSun",serif;margin:0}#yard header p{margin:0;flex:1;font-size:15px;opacity:.75}
+.bk{border:0;border-radius:99px;height:42px;padding:0 20px;background:var(--acc);color:#fff;font:500 15px/1 "PingFang SC","Microsoft YaHei",sans-serif}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));padding:4px 14px 60px;max-width:1240px;margin:auto}
+.pot{border:0;background:none;padding:0 0 26px;color:var(--ink);font-family:inherit;display:flex;flex-direction:column;align-items:center;cursor:pointer}.pot img{width:100%;aspect-ratio:1;display:block;transition:transform .35s cubic-bezier(.2,.8,.2,1);transform-origin:50% 88%}.pot:hover img,.pot:focus-visible img{transform:scale(1.05)}
+.pot img+b::before{content:'';display:block;height:9px;margin-bottom:12px;background:linear-gradient(#7d4c39,#5d3628);box-shadow:0 7px 9px -5px #3b1f174d}.pot b{width:100%;font:600 15px/1.3 inherit;font-family:inherit}.pot small{font-size:13px;opacity:.7;margin-top:3px}
+#card{display:none;position:fixed;inset:0;z-index:6;background:color-mix(in srgb,var(--ink) 45%,transparent);align-items:flex-end;justify-content:center}#card.on{display:flex}
+#card>div{position:relative;width:100%;max-width:520px;max-height:86%;overflow-y:auto;background:var(--sheet);border-radius:26px 26px 0 0;padding:24px 22px max(24px,env(safe-area-inset-bottom))}#card h2{font-size:21px;padding-right:44px}
+.sh{position:absolute;right:12px;top:14px;width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:26px;opacity:.5}#card ol{margin:14px 0 18px;padding-left:24px}#card ol li{display:list-item;min-height:0;border:0;padding:6px 0;font-size:16px;line-height:1.5}
+.q{font-size:18px;line-height:1.6;margin:14px 0 16px}.why{font-size:15px;line-height:1.65;margin:14px 0 0}.why:empty{display:none}#card .why+.go{margin-top:14px}
+.op,.go{display:block;width:100%;min-height:50px;border-radius:14px;font:500 16px/1.4 "PingFang SC","Microsoft YaHei",sans-serif;padding:10px 16px;margin-top:10px;cursor:pointer;color:var(--ink)}.op{text-align:left;border:1.4px solid color-mix(in srgb,var(--acc) 35%,#fff);background:none}.op.yes{background:#dff0dc;border-color:#5b9a5a;opacity:1}.op.no{background:#fae3df;border-color:#c9604f}.op:disabled:not(.yes):not(.no){opacity:.5}.go{border:0;background:var(--acc);color:#fff}
+@media(min-width:900px){#card{align-items:center}#card>div{border-radius:26px;padding:32px}.shelf{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));padding:10px 40px 80px}#yard header{padding:32px 48px 18px}h2{font-size:32px}}
+</style></head><body>
+<div id="stage"><div id="pick"></div><div id="act"><button id="wb"></button><button id="lb">清单</button></div></div>
+<div id="sheet"><h1>今天要做的<span id="n"></span></h1><ul id="list"></ul><form id="f"><input id="i" type="text" placeholder="加一件事" maxlength="60"><button>加上</button></form><div class="top" id="top"></div><div id="gd"></div><div id="msg" role="status"></div><div id="qr"></div></div>
+<div id="yard"></div><div id="card"></div>
+<script src="three.min.js"></script><script src="树种.js"></script>
+<script>
+const MAX=8,$=q=>document.querySelector(q);
+let S={sp:'樱花',tasks:[],drops:0,water:0,gold:0,full:12,garden:[],quiz:[],locked:[]};
+const DESK=new URLSearchParams(location.search).has('desk');if(DESK)document.documentElement.classList.add('desk');if(new URLSearchParams(location.search).has('pin'))document.documentElement.classList.add('pin');
+if(!SPECIES[S.sp])S.sp='樱花';
+const size_=(w,f=12)=>MAX*(1-Math.pow(1-Math.min(1,Math.max(0,w/f)),1.6)),level=()=>size_(S.water-pour.length,S.full); // 头几滴长得快，事少的一周也有个样子
+let pour=[],poke=0,puls=0; // pour：正在倒、还没喝到的水
+
+// ===== 三维舞台 =====
+const V=(x,y,z)=>new THREE.Vector3(x,y,z),WIDE=matchMedia('(min-width:900px)'),stage=$('#stage');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+if('outputColorSpace' in R)R.outputColorSpace='srgb';else R.outputEncoding=THREE.sRGBEncoding;
+stage.prepend(R.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(26,1,.1,60);
+const LD=V(-.55,.95,.6).normalize();
+scene.add(new THREE.HemisphereLight('#ffffff','#d8b9a8',1.5));
+const sun=new THREE.DirectionalLight('#fff1dc',2.3);sun.position.copy(LD).multiplyScalar(9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=9;sun.shadow.bias=-.0006;sun.shadow.normalBias=.02;
+Object.assign(sun.shadow.camera,{left:-3.4,right:3.4,top:4,bottom:-3});scene.add(sun);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.15,color:'#5a2f35'}));floor.rotation.x=-Math.PI/2;floor.position.y=-.86;floor.receiveShadow=true;scene.add(floor);
+const world=new THREE.Group();scene.add(world);
+const std=(c,r=.8,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:r},o));
+const add=(g,m,p,cast=true)=>{const o=new THREE.Mesh(g,m);o.castShadow=cast;o.receiveShadow=true;(p||world).add(o);return o};
+// 花盆：椭圆釉面浅盆 + 木几 + 青苔 + 小石头
+const potMat=std('#5e7f8c',.32);
+const lathe=a=>new THREE.LatheGeometry(a.map(p=>new THREE.Vector2(p[0],p[1])),72);
+const pot=add(lathe([[0,-.62],[.70,-.62],[.76,-.6],[.90,-.42],[.99,-.2],[1.02,-.09],[1.08,-.07],[1.1,-.03],[1.08,.01],[1.02,.015],[.98,-.02],[.95,-.1]]),potMat);pot.scale.z=.72;
+for(const[x,z]of[[.5,.32],[-.5,.32],[.5,-.32],[-.5,-.32]]){const f=add(new THREE.CylinderGeometry(.1,.075,.1,20),potMat);f.position.set(x,-.655,z)}
+const wood=std('#6b4030',.6),top_=add(new THREE.BoxGeometry(2.5,.075,1.6),wood);top_.position.y=-.745;
+for(const x of[-1.08,1.08]){const l=add(new THREE.BoxGeometry(.09,.09,1.5),wood);l.position.set(x,-.82,0)}
+const moss=add(new THREE.SphereGeometry(1,48,24,0,Math.PI*2,0,Math.PI/2),std('#7d9250',1));moss.scale.set(.985,.15,.70);moss.position.y=-.07;
+function rng(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+{const r=rng(5),g=new THREE.IcosahedronGeometry(.03,0),m=new THREE.InstancedMesh(g,std('#91a65c',1),420),d=new THREE.Object3D();
+ for(let i=0;i<420;i++){const a=r()*6.283,q=Math.sqrt(r())*.93;d.position.set(Math.cos(a)*q*.98,-.07+.15*Math.sqrt(1-q*q),Math.sin(a)*q*.7);d.scale.set(.6+r(),.4+r()*.5,.6+r());d.updateMatrix();m.setMatrixAt(i,d.matrix)}m.receiveShadow=true;world.add(m);
+ for(const[x,z,s]of[[.58,.22,.13],[.72,.1,.08],[-.62,.2,.09]]){const k=add(new THREE.DodecahedronGeometry(s,1),std('#a39c94',.95));k.position.set(x,.03,z);k.scale.y=.62;k.rotation.y=x*9}}
+
+// ===== 水壶：平时收着，浇水时飞出来倒 =====
+const can=new THREE.Group(),canMat=std('#f6f1e7',.35),rim=std('#c98a4b',.4);{
+ const pp=(a,m)=>{const o=new THREE.Mesh(new THREE.LatheGeometry(a.map(p=>new THREE.Vector2(p[0],p[1])),48),m);o.castShadow=true;can.add(o);return o};
+ pp([[0,-.24],[.25,-.24],[.27,-.21],[.235,.16],[.215,.2],[.195,.2],[.2,.12],[0,.1]],canMat);pp([[.205,.185],[.232,.185],[.232,.215],[.205,.215],[.205,.185]],rim);pp([[.255,-.25],[.285,-.25],[.285,-.215],[.255,-.215],[.255,-.25]],rim);
+ const tb=(pts,r,m)=>{const o=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),30,r,12,false),m);o.castShadow=true;can.add(o)};
+ tb([V(-.22,-.12,0),V(-.36,-.06,0),V(-.46,.12,0),V(-.58,.24,0)],.034,canMat);tb([V(.2,.15,0),V(.36,.2,0),V(.43,.03,0),V(.36,-.13,0),V(.24,-.16,0)],.024,rim);
+ const h=new THREE.Mesh(new THREE.CylinderGeometry(.095,.035,.09,24),rim);h.position.set(-.61,.265,0);h.rotation.z=.88;h.castShadow=true;can.add(h)}
+can.visible=false;scene.add(can);
+const DN=46,dropM=new THREE.InstancedMesh(new THREE.SphereGeometry(.021,10,8),new THREE.MeshBasicMaterial({color:'#6fb9e6'}),DN);dropM.frustumCulled=false;dropM.visible=false;scene.add(dropM);
+const TIP=V(0,0,0);
+function water(dt){puls=Math.max(0,puls-dt*1.6);poke=Math.max(0,poke-dt*1.1);if(!pour.length){can.visible=dropM.visible=false;return}
+ const p=pour[0];p.t+=dt*(pour.length>2?2:1);const t=p.t,a=ease(clamp(t/.4)),b=ease(clamp((t-.3)/.35)),c=ease(clamp((t-1.55)/.4)),tilt=b*(1-c);
+ can.visible=true;can.scale.setScalar(Math.max(.001,1.15*a*(1-c)));can.position.set(1.12+.35*(1-a)+.3*c,.92+.25*(1-a)+.2*c,.95);can.rotation.set(0,.25,.72*tilt);can.updateMatrixWorld();TIP.set(-.66,.31,0).applyMatrix4(can.matrixWorld);
+ dropM.visible=true;for(let i=0;i<DN;i++){const k=(i*.618)%1,k2=(i*.7549)%1,born=.6+(i+k2*3)/DN*.93,u=t-born;O.rotation.set(0,0,0);if(u<0)O.scale.setScalar(0);else{O.position.set(TIP.x-(.30+.42*k)*u,TIP.y+(k-.5)*.1-.1*u-2.6*u*u,TIP.z+(k2-.5)*.12+(k2-.7)*.5*u);O.scale.setScalar(O.position.y<.06?0:.55+.5*k2);O.scale.y*=1.5}O.updateMatrix();dropM.setMatrixAt(i,O.matrix)}dropM.instanceMatrix.needsUpdate=true;
+ if(t>2){pour.shift();puls=1;if(S.water-pour.length>S.full){dress(tree,cur,S.water-pour.length,S.gold,S.full);celebrate(60)}}}
+
+// ===== 叶子形状 =====
+function leafGeo(k){const s=new THREE.Shape();
+ if(k==='flower'){const N=60;for(let i=0;i<=N;i++){const a=i/N*6.2832,q=Math.abs(Math.cos(a*2.5)),r=.34+.66*Math.pow(q,.55)-(q>.985?.13:0);s[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}}
+ else if(k==='fan'){s.moveTo(0,-1);s.quadraticCurveTo(-.3,-.2,-1,.3);s.quadraticCurveTo(-.7,.95,-.08,.85);s.lineTo(0,.45);s.lineTo(.08,.85);s.quadraticCurveTo(.7,.95,1,.3);s.quadraticCurveTo(.3,-.2,0,-1)}
+ else if(k==='maple'){const L=[[.5,-150],[.75,-28],[1,18],[1.15,52],[1.25,90],[1.15,128],[1,162],[.75,208]];s.moveTo(0,-.45);for(let i=1;i<L.length;i++){const[a,b]=[L[i][0],L[i][1]*Math.PI/180];s.lineTo(Math.cos(b)*a,Math.sin(b)*a);if(i<L.length-1){const c=(L[i][1]+L[i+1][1])/2*Math.PI/180;s.lineTo(Math.cos(c)*.42,Math.sin(c)*.42)}}s.lineTo(0,-.45)}
+ else{const g=[];for(let i=0;i<7;i++){const a=(i-3)*.36,x=Math.sin(a),y=Math.cos(a),w=.05;g.push(-w*y,w*x,0,w*y,-w*x,0,x,y,.12*(i%2?1:-1))}const b=new THREE.BufferGeometry();b.setAttribute('position',new THREE.Float32BufferAttribute(g,3));b.computeVertexNormals();return b}
+ const g=new THREE.ShapeGeometry(s,6),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,.22*(p.getX(i)**2+p.getY(i)**2));g.computeVertexNormals();return g}
+
+// ===== 长一棵树：主干 → 枝 → 小枝 → 叶团 =====
+let tree=null,cur=0;const FN=46;let burst=null;const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=t=>1-Math.pow(1-t,3),back=t=>{t=clamp(t);return 1+2.2*Math.pow(t-1,3)+1.2*Math.pow(t-1,2)};
+function tube(curve,r0,r1,seg,flare){const g=new THREE.TubeGeometry(curve,seg,1,10,false),p=g.attributes.position,c=V(0,0,0),v=V(0,0,0);
+ for(let i=0;i<=seg;i++){const t=i/seg,r=(r0+(r1-r0)*Math.pow(t,.8))*(1+(flare||0)*Math.pow(1-t,7));curve.getPointAt(t,c);for(let j=0;j<=10;j++){const k=i*11+j;v.fromBufferAttribute(p,k).sub(c);const rough=1+.10*Math.sin(j*2*Math.PI/10*3+t*13)+.05*Math.sin(t*46+j%10);v.multiplyScalar(r*rough).add(c);p.setXYZ(k,v.x,v.y,v.z)}}
+ g.computeVertexNormals();return g}
+function build(name){const K=SPECIES[name],r=rng(name==='青松'?23:name==='红枫'?11:name==='银杏'?4:name==='雪梅'?31:7),G=new THREE.Group(),branches=[],leaves=[];
+ const c0=new THREE.Color(K.bark[0]),barkMat=std(c0.lerp(new THREE.Color(K.bark[1]),.45),.95);
+ const H=1.95*K.rise,L=K.lean,trunk=new THREE.CatmullRomCurve3([V(0,-.02,0),V(L*.55,H*.2,.04),V(L*.75,H*.40,-.05),V(-L*.35,H*.62,.03),V(-L*.25,H*.82,.06),V(L*.25,H,0)]);
+ branches.push({c:trunk,r0:.16,r1:.035,seg:46,flare:.75,b:0,o:V(0,0,0),trunk:1});
+ const pads=[{p:trunk.getPointAt(1),s:.95,b:.30,u:1}];
+ const N=9;for(let i=0;i<N;i++){const u=.36+.57*i/(N-1),o=trunk.getPointAt(u),a=i*2.4+.5,len=(1.12-.70*(i/(N-1)))*K.spread*(.9+r()*.2),up=(name==='银杏'?.85:name==='樱花'?.42:.16)*len+(i/N)*.12;
+  const dir=V(Math.cos(a),0,Math.sin(a)*.82),mid=o.clone().addScaledVector(dir,len*.5).add(V(0,up*.75,0)),end=o.clone().addScaledVector(dir,len).add(V(0,up,0)),cv=new THREE.CatmullRomCurve3([o,mid,end]),b=.12+.62*[0,1,3,2,5,4,6,8,7][i]/N;
+  branches.push({c:cv,r0:.062-.028*i/N,r1:.014,seg:14,b,o});
+  pads.push({p:end,s:1-.28*i/N,b:b+.08,u});
+  const m=cv.getPointAt(.55),sa=a+(i%2?1:-1)*.95,e2=m.clone().add(V(Math.cos(sa)*len*.46,up*.42+.07,Math.sin(sa)*len*.40)),c2=new THREE.CatmullRomCurve3([m,m.clone().lerp(e2,.5).add(V(0,.05,0)),e2]);
+  branches.push({c:c2,r0:.026,r1:.009,seg:8,b:b+.1,o:m});pads.push({p:e2,s:.74-.18*i/N,b:b+.17,u});}
+ for(const q of branches){q.m=add(tube(q.c,q.r0,q.r1,q.seg,q.flare).translate(-q.o.x,-q.o.y,-q.o.z),barkMat,G);q.m.position.copy(q.o)}
+ // 叶子：明暗直接算进颜色，才有一团一团蓬松的感觉
+ const geo=leafGeo(K.shape),cnt=pads.length*K.n,mat=new THREE.MeshBasicMaterial({side:THREE.DoubleSide}),I=new THREE.InstancedMesh(geo,mat,cnt);I.castShadow=true;I.frustumCulled=false;
+ const D=new THREE.Color(K.dark),M=new THREE.Color(K.mid),T=new THREE.Color(K.lite),col=new THREE.Color(),q1=new THREE.Quaternion(),q2=new THREE.Quaternion(),Z=V(0,0,1),n=V(0,0,0);let k=0;
+ for(const P of pads){const rx=K.pad[0]*P.s,ry=K.pad[1]*P.s;for(let i=0;i<K.n;i++){n.set(r()*2-1,r()*2-1,r()*2-1).normalize();if(n.y<-.25)n.y*=-.6;n.normalize();const f=.62+.42*Math.pow(r(),.6),lump=1+.13*Math.sin(n.x*7+P.u*20)*Math.cos(n.z*6);
+   const pos=V(n.x*rx*f*lump,n.y*ry*f*lump+ry*.25,n.z*rx*f*lump).add(P.p);
+   const face=n.clone().lerp(V(r()-.5,r()*.7,r()-.5),.42).normalize();if(K.shape==='needle')face.set((r()-.5)*1.1,.25,(r()-.5)*1.1).normalize();
+   q1.setFromUnitVectors(Z,face);q2.setFromAxisAngle(Z,K.shape==='needle'?(r()-.5)*.9:r()*6.283);if(K.shape==='needle')q1.setFromAxisAngle(V(0,1,0),r()*6.283);
+   const lit=clamp(.5+.44*n.dot(LD)+.16*(f-.85)*2+(r()-.5)*.22);lit<.5?col.copy(D).lerp(M,lit*2):col.copy(M).lerp(T,(lit-.5)*2);
+   I.setColorAt(k,col);leaves.push({pos,q:q1.clone().multiply(q2),s:K.size*(.72+r()*.55),b:P.b+r()*.13,o:P.p});k++}}
+ G.add(I);
+ // 落花
+ const F=K.fall?new THREE.InstancedMesh(K.snow?new THREE.SphereGeometry(.22,8,6):geo,new THREE.MeshBasicMaterial({color:K.snow?'#ffffff':K.mid,side:THREE.DoubleSide}),FN):null,fl=[];if(F){F.frustumCulled=false;for(let i=0;i<FN;i++)fl.push({x:(r()-.5)*3.2,z:(r()-.5)*2,t:r(),v:.05+r()*.05,a:r()*6});world.add(F)}
+ // 复习答对开的金花；喝满以后多浇的水，变成落在盆里的花瓣
+ const tops=leaves.map((e,i)=>i).filter(i=>leaves[i].pos.y>pads[0].p.y*.55&&leaves[i].pos.z>-.1&&i%7===0),gg=leafGeo('flower'),gold=new THREE.InstancedMesh(gg,new THREE.MeshBasicMaterial({color:'#ffc93c',side:THREE.DoubleSide}),60);gold.count=0;gold.frustumCulled=false;G.add(gold);
+ const lit=new THREE.InstancedMesh(geo,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}),160),o=new THREE.Object3D();lit.count=0;for(let i=0;i<160;i++){const a=r()*6.283,q=Math.sqrt(.06+r()*.9)*.9;o.position.set(Math.cos(a)*q*.97,-.035+.15*Math.sqrt(1-q*q),Math.sin(a)*q*.69);o.rotation.set(-1.57+(r()-.5)*.5,(r()-.5)*.5,r()*6);o.scale.setScalar(K.size*(.6+r()*.4));o.updateMatrix();lit.setMatrixAt(i,o.matrix);lit.setColorAt(i,col.copy(M).lerp(T,r()*.7))}
+ return{K,G,branches,leaves,I,F,fl,geo,gold,tops,lit}}
+function dress(t,g,water,gold,full){t.lit.count=t.K.fall?Math.min(160,Math.max(0,water-full)*14):0;const n=Math.min(60,gold*9),a=t.tops;let k=0;for(let i=0;i<n&&a.length;i++){const e=t.leaves[a[(i*37+11)%a.length]];if(e.b>g/MAX+.1)continue;O.position.copy(e.pos).addScaledVector(V(e.pos.x,.6,e.pos.z+.6).normalize(),.1);O.quaternion.setFromUnitVectors(V(0,0,1),V(e.pos.x*.5,.3,1).normalize());O.scale.setScalar(.105);O.updateMatrix();t.gold.setMatrixAt(k++,O.matrix)}t.gold.count=k;t.gold.instanceMatrix.needsUpdate=true}
+const O=new THREE.Object3D();
+function grow(l){const g=l/MAX,t=tree;t.G.scale.setScalar(.40+.60*ease(g));
+ for(const q of t.branches){if(q.trunk){q.m.scale.set(.6+.4*g,1,.6+.4*g);continue}const s=back((g-q.b+.02)/.2);q.m.visible=s>.02;q.m.scale.setScalar(Math.max(s,.001))}
+ // 刚开始只有枝头一小撮嫩叶
+ t.leaves.forEach((e,i)=>{let s=back((g-e.b)/.13);if(i<t.K.n)s=Math.max(s,i%5===0?.8:0);if(s<0)s=0;O.position.copy(e.pos).lerp(e.o,1-Math.min(1,.35+s*.65));O.quaternion.copy(e.q);O.scale.setScalar(e.s*s);O.updateMatrix();t.I.setMatrixAt(i,O.matrix)});t.I.instanceMatrix.needsUpdate=true;dress(t,l,S.water-pour.length,S.gold,S.full)}
+function celebrate(n=260){if(calm||!tree)return;endBurst();const K=tree.K,up=tree.leaves.filter(e=>e.b<cur/MAX-.05);if(!up.length)return;const m=new THREE.InstancedMesh(tree.geo,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}),n),a=[],c=new THREE.Color();m.frustumCulled=false;for(let i=0;i<n;i++){const e=up[Math.random()*up.length|0],p=e.pos.clone().multiplyScalar(tree.G.scale.x),v=V(p.x,.9+Math.random()*1.5,p.z).multiplyScalar(.75+Math.random()*.7);v.y=.8+Math.random()*1.7;a.push({p,v,a:Math.random()*6,s:K.size*(.8+Math.random()*.7)});m.setColorAt(i,c.set([K.mid,K.lite,K.dark][i%3]))}if(n<100)a.forEach(f=>f.v.multiplyScalar(.35));world.add(m);burst={m,a,t:0}}
+function endBurst(){if(burst){world.remove(burst.m);burst.m.material.dispose();burst=null}}
+function setTree(name){endBurst();if(tree){world.remove(tree.G);if(tree.F)world.remove(tree.F);world.remove(tree.lit);tree.gold.geometry.dispose();tree.branches.forEach(q=>q.m.geometry.dispose());tree.geo.dispose();tree.I.dispose&&tree.I.dispose()}
+ tree=build(name);world.add(tree.G);world.add(tree.lit);const K=tree.K,c=document.documentElement.style;for(const k of['acc','b1','b2','ink'])c.setProperty('--'+k,K[k]);potMat.color.set(K.pot);cur=0;grow(0)}
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;const half=Math.tan(cam.fov/2*Math.PI/180),d=Math.max(2.32/half,1.8/(half*cam.aspect));const ty=WIDE.matches?1.02:1.16;const m=DESK?1:1.09,y=DESK?ty:ty-.17;cam.position.set(0,y+d*m*.2,d*m*.98);cam.lookAt(0,y,0);cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+let rot=-.35,vr=0,drag=null;stage.addEventListener('pointerdown',e=>{if(e.target.closest('#pick,#act'))return;sx=e.screenX;sy=e.screenY;drag=e.clientX;stage.setPointerCapture(e.pointerId)});stage.addEventListener('pointermove',e=>{if(drag===null)return;if(DESK)return;vr=(e.clientX-drag)*.011;rot+=vr;drag=e.clientX});for(const k of['pointerup','pointercancel'])stage.addEventListener(k,()=>drag=null);
+let sx=0,sy=0,skip=0;stage.addEventListener('pointerup',e=>{if(!e.target.closest('#pick,#act')&&Math.hypot(e.screenX-sx,e.screenY-sy)<4){poke=1;if(!burst)celebrate(16)}});
+let armed=false;let last=performance.now();const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function tick(now){if(DESK&&!pour.length&&!burst&&!poke&&(skip^=1)){requestAnimationFrame(tick);return}const dt=Math.min(.05,(now-last)/1000);last=now;water(dt);const to=level();if(Math.abs(to-cur)>.001){const d=to-cur;cur+=Math.sign(d)*Math.min(Math.abs(d),dt*Math.max(.9,Math.abs(d)*1.5));grow(cur);if(d>0&&cur>=MAX-.001&&armed){armed=false;celebrate()}if(cur<MAX-.5)armed=true}
+ if(drag===null){vr*=.93;rot+=vr}world.rotation.y=rot;const t=now/1000;if(!calm){tree.G.rotation.z=Math.sin(t*.9)*.012+Math.sin(t*17)*.045*poke;const pk=(.40+.60*ease(cur/MAX));tree.G.scale.set(pk,pk*(1+Math.sin(puls*9.4)*.05*puls),pk);tree.G.rotation.x=Math.sin(t*.7+1)*.008}
+ if(tree.F){const on=tree.K.snow?1:clamp((cur-3)/4),top=2.7;tree.fl.forEach((f,i)=>{f.t=(f.t+dt*f.v*(calm?0:1))%1;const y=top-f.t*(top+.8);O.position.set(f.x+Math.sin(t*.8+f.a)*.22,y,f.z+Math.cos(t*.6+f.a)*.15);O.rotation.set(t*.9+f.a,t*.6+f.a,f.a);O.scale.setScalar(tree.K.size*.8*(i<FN*on?1:0)*Math.min(1,f.t*8,(1-f.t)*8));O.updateMatrix();tree.F.setMatrixAt(i,O.matrix)});tree.F.instanceMatrix.needsUpdate=true}
+ if(burst){burst.t+=dt;burst.a.forEach((f,i)=>{f.v.y-=1.5*dt;if(f.v.y<-.55)f.v.y=-.55;f.v.x*=1-.8*dt;f.v.z*=1-.8*dt;f.p.addScaledVector(f.v,dt);O.position.set(f.p.x+Math.sin(burst.t*1.7+f.a)*.12,f.p.y,f.p.z);O.rotation.set(burst.t*(1.2+i%7*.2)+f.a,burst.t*1.4+i,f.a);O.scale.setScalar(f.s*clamp((7-burst.t)/1.5)*clamp((f.p.y+.85)*4));O.updateMatrix();burst.m.setMatrixAt(i,O.matrix)});burst.m.instanceMatrix.needsUpdate=true;if(burst.t>7)endBurst()}
+ R.render(scene,cam);requestAnimationFrame(tick)}
+// ===== 任务：点一下 = 给管理员递一张单子，他记进本子，再把最新的样子发回来 =====
+const K_=new URLSearchParams(location.search).get('k'),NET=location.protocol!=='file:'&&!!K_;let shown='',busy=0;
+const say=t=>$('#msg').textContent=t;
+function show(s){const j=JSON.stringify(s);if(j===shown)return;const old=S.sp,w0=S.water,g0=S.gold,first=!shown;S=s;shown=j;if(!first&&!calm)for(let i=w0;i<S.water;i++)pour.push({t:0});if(S.water<w0)pour.length=0;if(DESK&&window.webkit)webkit.messageHandlers.desk.postMessage({top:document.documentElement.classList.contains('open')?.1:.56-.5*level()/MAX,side:.08+.14*(1-level()/MAX)});if(!SPECIES[S.sp])S.sp='樱花';if(S.sp!==old||!tree)setTree(S.sp);else if(S.gold!==g0){dress(tree,cur,S.water-pour.length,S.gold,S.full);celebrate(80)}draw()}
+async function call(path,body){const r=await fetch('/api/'+path,{method:body?'POST':'GET',headers:{'X-Key':K_,'Content-Type':'application/json'},body:body&&JSON.stringify(body),signal:AbortSignal.timeout(4000)});if(!r.ok){const e=Error(r.status);if(r.status===400)e.tip=(await r.json()).err;throw e}return r.json()}
+async function send(path,body,local){if(!NET){say('要双击「双击打开」进来才能用。');return false}busy++;try{show(await call(path,body));say('');return true}catch(e){say(e.tip?e.tip+'。':'没记上，连不上电脑。看看电脑上的窗口关了没有，Wi-Fi 是不是同一个。');return false}finally{busy--}}
+// 钉在桌面上：Chrome、Edge 自带的置顶小窗，Windows 和苹果电脑都能用，不用装东西
+let pinned=null;async function pin(){if(pinned){pinned.close();return}const w=await documentPictureInPicture.requestWindow({width:300,height:400});pinned=w;w.document.body.style.margin=0;const f=w.document.createElement('iframe');f.src=location.origin+'/?k='+K_+'&desk=1&pin=1';f.style.cssText='border:0;width:100vw;height:100vh;display:block';w.document.body.append(f);w.document.title='桌面上的树';w.addEventListener('pagehide',()=>{pinned=null;tools()});tools()}
+function btn(t,text,f,id){const b=document.createElement('button');b.textContent=text;b.onclick=f;if(id)b.id=id;t.append(b);return b}
+const PC=/^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+function tools(){const t=$('#top');t.innerHTML='';const ask=S.quiz.filter(e=>e.ask);
+ if(ask.length)btn(t,ask[0].left?`答 ${ask[0].left} 道题，解锁${ask[0].tree}`:'有一道旧题，答对开金花',()=>quiz(ask[0]),'qz').className='hot';
+ btn(t,S.garden.length?`园子 ${S.garden.length} 棵`:'园子',garden,'gb');
+ const link=h=>{const a=document.createElement('a');a.href=h;a.target='_blank';a.textContent='一周工作台';t.append(a)};if(S.bench==='here')link('/bench/?k='+K_);else if(S.bench==='own'&&PC)link('http://127.0.0.1:8800/');
+ if(WIDE.matches&&'documentPictureInPicture' in window&&NET)btn(t,pinned?'收起小窗':'钉在桌面上',pin,'pin')}
+// ===== 园子：一周一棵，点开看那周做完了什么 =====
+const pics=new Map(),md=d=>(+d.slice(5,7))+'月'+(+d.slice(8,10))+'日',span=w=>{if(!w)return'最早的一棵';const e=new Date(w+'T12:00');e.setDate(e.getDate()+6);return md(w)+' – '+(e.getMonth()+1)+'月'+e.getDate()+'日'};
+
+function photo(g){const id=[g.sp,g.water,g.gold].join();if(pics.has(id))return pics.get(id);const live=tree,was=cur,pc=potMat.color.getHex(),rt=world.rotation.y,hid=[can,dropM,floor],vis=hid.map(o=>o.visible),lv=size_(g.water,S.full);world.remove(live.G,live.lit);if(live.F)world.remove(live.F);if(burst)burst.m.visible=false;
+ tree=build(SPECIES[g.sp]?g.sp:'樱花');const p=tree;if(p.F)world.remove(p.F);world.add(p.G,p.lit);potMat.color.set(p.K.pot);grow(lv);dress(p,lv,g.water,g.gold,S.full);hid.forEach(o=>o.visible=false);world.rotation.y=-.35;
+ const pr=R.getPixelRatio();R.setPixelRatio(1);R.setSize(420,420,false);cam.aspect=1;cam.position.set(0,2.05,9.6);cam.lookAt(0,.86,0);cam.updateProjectionMatrix();R.render(scene,cam);const u=R.domElement.toDataURL('image/png');
+ world.remove(p.G,p.lit);p.branches.forEach(q=>q.m.geometry.dispose());p.geo.dispose();p.gold.geometry.dispose();tree=live;world.add(live.G,live.lit);if(live.F)world.add(live.F);potMat.color.set(pc);hid.forEach((o,i)=>o.visible=vis[i]);if(burst)burst.m.visible=true;world.rotation.y=rt;R.setPixelRatio(pr);size();grow(was);pics.set(id,u);return u}
+function garden(){const v=$('#yard');v.innerHTML='';v.classList.add('on');const h=document.createElement('header'),n=S.garden.reduce((a,g)=>a+g.tasks.length,0);h.innerHTML='<h2>园子</h2><p></p>';h.children[1].textContent=S.garden.length?`${S.garden.length} 棵树`+(n?`，做完 ${n} 件事`:''):'这周的树，周一会收进来。';btn(h,'回去',()=>v.classList.remove('on')).className='bk';v.append(h);
+ const shelf=document.createElement('div');shelf.className='shelf';v.append(shelf);S.garden.forEach((g,i)=>{const b=document.createElement('button');b.className='pot';b.innerHTML='<img alt=""><b></b><small></small>';b.children[1].textContent=span(g.week);b.children[2].textContent=g.sp+(g.tasks.length?` · ${g.tasks.length} 件`:'');b.onclick=()=>week(g);shelf.append(b);setTimeout(()=>{if(b.isConnected)b.children[0].src=photo(g)},30+i*40)})}
+function week(g){const c=card(span(g.week)),u=document.createElement('ol');if(g.tasks.length)g.tasks.forEach(t=>{const l=document.createElement('li');l.textContent=t;u.append(l)});c.append(u);if(!g.tasks.length){const p=document.createElement('p');p.textContent='那时候还没开始记每周做了什么。';c.append(p);return}
+ const b=btn(c,'复制这一周做完的事',async()=>{const x=span(g.week)+' 做完 '+g.tasks.length+' 件：\n'+g.tasks.map((t,i)=>i+1+'. '+t).join('\n');let ok=true;try{await navigator.clipboard.writeText(x)}catch(e){const a=document.createElement('textarea');a.value=x;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}b.textContent=ok?'复制好了，可以拿去写周报':'没复制上，长按上面的字来复制'});b.className='go'}
+function card(title){const w=$('#card');w.innerHTML='';w.classList.add('on');const c=document.createElement('div'),h=document.createElement('h2');h.textContent=title;c.append(h);const x=btn(c,'×',shut);x.className='sh';x.setAttribute('aria-label','关上');w.append(c);return c}
+function shut(){$('#card').classList.remove('on')}
+$('#card').onclick=e=>{if(e.target===$('#card'))shut()};addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#card').classList.contains('on'))shut();else $('#yard').classList.remove('on')}});
+// ===== 答题：答对解锁新树种，水还是只能靠做完事得到 =====
+function quiz(e){if(!e||!e.ask)return;const c=card(e.ask.again?'还记得吗':`第 ${e.all-e.left+1} 题，共 ${e.all} 题`),q=document.createElement('p');q.className='q';q.textContent=e.ask.q;c.append(q);
+ e.ask.options.forEach((o,i)=>{const b=btn(c,o,async()=>{if(busy)return;busy++;let r;try{r=await call('answer',{id:e.ask.id,pick:i})}catch(x){y.textContent='没递出去，再点一次。';return}finally{busy--}
+  b.classList.add(r.right?'yes':'no');b.disabled=true;y.textContent=r.why;if(!r.right){say('');return}
+  c.querySelectorAll('.op').forEach(k=>k.disabled=true);show(r.state);const nx=S.quiz.find(k=>k.n===e.n);
+  if(r.open){btn(c,'种上'+r.open,async()=>{if(await send('tree',{sp:r.open})){shut();setTimeout(()=>celebrate(200),300)}}).className='go';y.textContent=r.why+' '+r.open+'解锁了。'}else if(r.gold)btn(c,'去看金花',shut).className='go';else btn(c,'下一题',()=>quiz(nx)).className='go'});b.className='op'});
+ const y=document.createElement('p');y.className='why';y.setAttribute('role','status');c.append(y)}
+function draw(){tools();$('#sheet h1').firstChild.textContent=S.bench?'要做的事':'今天要做的';const ul=$('#list'),top=ul.scrollTop;ul.innerHTML='';S.tasks.forEach(t=>{const li=document.createElement('li');if(t.done)li.className='done';const c=document.createElement('button'),s=document.createElement('span'),x=document.createElement('button');c.className='c';c.textContent=t.done?'✓':'';c.setAttribute('aria-label',(t.done?'取消完成：':'完成：')+t.text);c.onclick=()=>send('done',{id:t.id,done:!t.done},()=>{t.done=!t.done});s.textContent=t.text;x.className='x';x.textContent='×';x.setAttribute('aria-label','删除：'+t.text);x.onclick=()=>send('delete',{id:t.id},()=>{S.tasks=S.tasks.filter(o=>o!==t)});const m=document.createElement('small');if(t.due){const n=new Date(),z=v=>String(v).padStart(2,'0'),td=n.getFullYear()+'-'+z(n.getMonth()+1)+'-'+z(n.getDate());m.textContent=t.due===td?'今天':t.due<td&&!t.done?'逾期':(+t.due.slice(5,7))+'月'+(+t.due.slice(8))+'日';if(m.textContent==='逾期')m.className='late'}li.append(c,s,m,x);ul.append(li)});ul.scrollTop=top;$('#n').textContent=`做完 ${S.tasks.filter(t=>t.done).length} 件`;
+ const wb=$('#wb');wb.disabled=!S.drops;wb.textContent=S.drops?`浇水（还有 ${S.drops} 滴）`:'做完一件，得一滴水';
+ const wd=S.today?(new Date(S.today+'T12:00').getDay()||7):0;$('#gd').textContent=wd?(wd===7?'今天周日，明天这棵树收进园子。':`这棵树长到周日，还有 ${7-wd} 天。`)+(S.bench==='off'&&PC?'工作台没开，双击「打开工作台」就有。':''):'';
+ $('#pick').innerHTML='';for(const k in SPECIES){const b=document.createElement('button');b.textContent=k;if(k===S.sp)b.className='on';const L=S.locked.includes(k)&&S.quiz.find(e=>e.tree===k);if(L){b.className='lk';b.setAttribute('aria-label',k+'，答题解锁')}b.onclick=()=>L?quiz(L):send('tree',{sp:k});$('#pick').append(b)}}
+$('#wb').onclick=()=>send('water',{});
+$('#lb').onclick=()=>{const o=document.documentElement.classList.toggle('open');$('#lb').textContent=o?'收起':'清单';if(window.webkit)webkit.messageHandlers.desk.postMessage(o?{top:.1,side:0,open:1}:{top:.56-.5*level()/MAX,side:.08})};
+$('#f').onsubmit=async e=>{e.preventDefault();const v=$('#i').value.trim();if(!v)return;if(await send('add',{text:v},()=>S.tasks.push({id:Date.now(),text:v,done:false}))){$('#i').value='';$('#list').scrollTop=1e6}};
+async function poll(){if(!busy)try{const s=await call('state');if(!busy){show(s);say('')}}catch(e){say('连不上电脑了，先别打勾。')}setTimeout(poll,700)}
+setTree(S.sp);draw();requestAnimationFrame(tick);
+if(NET){poll();fetch('/api/qr',{headers:{'X-Key':K_}}).then(r=>r.text()).then(t=>{$('#qr').innerHTML=t+'<div>手机扫这里<br>要连同一个 Wi-Fi</div>';$('#qr').classList.add('on')})}
+</script></body></html>
