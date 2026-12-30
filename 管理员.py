@@ -27,7 +27,7 @@ with db() as c:
     c.execute("update settings set value='' where name='garden'")
     if not W.BENCH: c.execute("insert or ignore into earned(id,day,text) select id,coalesce(done_day,'取消'),text from tasks where earned=1")
     KEY=c.execute("select value from settings where name='key'").fetchone()[0]
-FULL=12  # 喝到这么多滴就开满；再多也能浇，花瓣会落满盆
+FULL=12  # 喝到这么多滴就长成一棵，可以收进园子，再种一棵
 def get(c,k): return c.execute("select value from settings where name=?",(k,)).fetchone()[0]
 def put(c,k,v): c.execute("update settings set value=? where name=?",(str(v),k))
 def lan():
@@ -71,6 +71,15 @@ def quiz(c):
         out.append(e)
     return out
 def locked(c): return {e['tree'] for e in quiz(c) if e['left']}
+def crop(c,w,end):
+    """这棵树记着哪些事：这段日子里做完的，减掉同一周先收走的树记过的。"""
+    got=W.between(c,w,end)
+    for r in c.execute("select tasks from garden where week=?",(w,)).fetchall():
+        for x in json.loads(r[0]):
+            if x in got: got.remove(x)
+    return got
+def this_week(c):
+    w=get(c,'week');return crop(c,w,(date.fromisoformat(w)+timedelta(7)).isoformat())
 def new_week(c):
     """到了新的一周：上周的树收进园子（没浇的水先浇上），种一棵新的。什么都没做的一周不收空盆。"""
     w,m=get(c,'week'),monday(today())
@@ -79,15 +88,16 @@ def new_week(c):
         n,g=int(get(c,'water'))+int(get(c,'drops'))-keep,int(get(c,'gold'))
         if n or g:
             end=(date.fromisoformat(w)+timedelta(7)).isoformat()
-            c.execute("insert into garden(week,sp,water,gold,tasks) values(?,?,?,?,?)",(w,get(c,'tree'),n,g,json.dumps(W.between(c,w,end),ensure_ascii=False)))
-            a=[x for x in species() if x not in locked(c)];i=a.index(get(c,'tree')) if get(c,'tree') in a else -1
+            c.execute("insert into garden(week,sp,water,gold,tasks) values(?,?,?,?,?)",(w,get(c,'tree'),n,g,json.dumps(crop(c,w,end),ensure_ascii=False)))
+            a=[x for x in species() if x not in locked(c) and x!='元旦'];  # 节日树只在点它时换上，不参加每周轮换
+            i=a.index(get(c,'tree')) if get(c,'tree') in a else -1
             if a: put(c,'tree',a[(i+1)%len(a)])
             for k,v in (('water',0),('drops',keep),('gold',0)): put(c,k,v)
     if w!=m: put(c,'week',m)
 def state(c):
-    t=today();W.settle(c,get,put,t);book=W.book_file()
+    W.find();W.switch(c);t=today();W.settle(c,get,put,t);book=W.book_file()
     if get(c,'week')!=monday(t): new_week(c)
-    return {'bench':('own' if W.running() else 'off') if book else 'here' if W.BENCH else '','sp':get(c,'tree'),'drops':int(get(c,'drops')),'water':int(get(c,'water')),'gold':int(get(c,'gold')),'full':FULL,'week':get(c,'week'),'today':t,
+    return {'bench':('own' if W.running() else 'off') if book else 'here' if W.BENCH else 'lost' if W.LOST else '','sp':get(c,'tree'),'drops':int(get(c,'drops')),'water':int(get(c,'water')),'gold':int(get(c,'gold')),'full':FULL,'crop':this_week(c)[:FULL],'week':get(c,'week'),'today':t,
       'garden':[{'id':r['id'],'week':r['week'],'sp':r['sp'],'water':r['water'],'gold':r['gold'],'tasks':json.loads(r['tasks'])} for r in c.execute("select * from garden order by id desc")],'quiz':quiz(c),'locked':sorted(locked(c)),'tasks':W.listing(c,t)}
 def state_now():
     with LOCK,db() as c: return state(c)
@@ -117,7 +127,10 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         u=urlparse(self.path);p=unquote(u.path)
         if p=='/':
-            if parse_qs(u.query).get('k',[''])[0]!=KEY: return self.out(403,'要扫电脑上的二维码才能进来','text/plain')
+            if parse_qs(u.query).get('k',[''])[0]!=KEY: 
+                if self.client_address[0]=='127.0.0.1' and self.headers.get('Host') in (f'127.0.0.1:{PORT}',f'localhost:{PORT}'):  # 就在这台电脑上打开的，直接放行
+                    self.send_response(302);self.send_header('Location','/?k='+KEY);self.send_header('Content-Length','0');self.send_header('Cache-Control','no-store');self.end_headers();return
+                return self.out(403,'这个网址少了钥匙。到电脑上打开树的网页，用手机扫右下角的二维码进来。','text/plain')
             return self.out(200,open(B+'/index.html','rb').read(),'text/html')
         if p in ('/three.min.js','/树种.js'): return self.out(200,open(B+p,'rb').read(),'text/javascript')
         if p=='/favicon.ico': return self.out(204,b'','image/png')
@@ -146,6 +159,7 @@ class H(BaseHTTPRequestHandler):
             if n>(4000000 if act in ('book','import') else 4000): return self.out(413,{'err':'太长了'})
             d=json.loads(self.rfile.read(n))
             with LOCK,db() as c:
+                if W.LOST and act in ('add','done','delete'): return self.out(400,{'err':'找不到工作台的文件夹'})
                 if W.BENCH and act=='book':  # 工作台网页存东西：别人先改过就退回去，让它刷新再改
                     name=str(d['name']);r=c.execute("select ver from book where name=?",(name,)).fetchone();v=r['ver'] if r else 0
                     if v!=int(d['base']): return self.out(409,{'err':'别处刚改过'})
@@ -167,6 +181,11 @@ class H(BaseHTTPRequestHandler):
                 elif act=='water':
                     n,w=int(get(c,'drops')),int(get(c,'water'))
                     if n>0: put(c,'drops',n-1);put(c,'water',w+1)
+                elif act=='harvest':  # 长成的树收进园子，种一棵新苗；多浇的水带过去
+                    n=int(get(c,'water'))
+                    if n>=FULL:
+                        c.execute("insert into garden(week,sp,water,gold,tasks) values(?,?,?,?,?)",(get(c,'week'),get(c,'tree'),FULL,int(get(c,'gold')),json.dumps(this_week(c)[:FULL],ensure_ascii=False)))
+                        put(c,'water',n-FULL);put(c,'gold',0)
                 elif act=='answer':
                     i=str(d['id']);n,k=i.split('-');late=k[0]=='r';L=lessons()[n];Q=L['later' if late else 'first'][int(k.strip('r'))]
                     if i not in [(e['ask'] or {}).get('id') for e in quiz(c)]: return self.out(400,{'err':'这道题现在不用答'})
@@ -193,7 +212,11 @@ if __name__=='__main__':
     from pathlib import Path
     ThreadingHTTPServer.allow_reuse_address=sys.platform!='win32'
     try: s=ThreadingHTTPServer(('0.0.0.0',PORT),H)
-    except OSError: print('已经开着了，直接打开网页。');webbrowser.open(f'http://127.0.0.1:{PORT}/?k={KEY}');sys.exit()
+    except OSError:
+        from urllib.request import ProxyHandler,Request,build_opener  # 不走系统代理
+        try: build_opener(ProxyHandler({})).open(Request(f'http://127.0.0.1:{PORT}/api/state',headers={'X-Key':KEY}),timeout=4).close()
+        except OSError: print(f'打不开：{PORT} 号门被别的程序占着，可能是另一个文件夹里的树。先关掉它的窗口，再双击一次。');sys.exit(1)
+        print('已经开着了，直接打开网页。');webbrowser.open(f'http://127.0.0.1:{PORT}/?k={KEY}');sys.exit()
     s.daemon_threads=True
     print('开门了。电脑会自动打开；手机连同一个 Wi-Fi，扫屏幕上的二维码。关掉这个窗口就关门。',flush=True)
     w=None if '--不开桌面' in sys.argv else desk()

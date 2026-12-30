@@ -2,6 +2,7 @@
 还没有数据库的，也不改它的网页，只把它存任务的地方换成这边的数据库。"""
 import json,os,re,socket,sqlite3,sys,time
 from datetime import date,datetime,timezone
+_seen=[0,None]
 DONE=('done','completed','complete','finished','isDone','isCompleted','checked','完成','已完成')
 NAME=('title','name','text','task','content','taskName','任务名','任务','名称')
 DUE=('due','date','deadline','dueDate','day','截止日期','日期')
@@ -15,17 +16,48 @@ def desktops():
             with winreg.OpenKey(winreg.HKEY_CURRENT_USER,r'Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders') as k: yield os.path.expandvars(winreg.QueryValueEx(k,'Desktop')[0])
         except OSError: pass
     for p in ('Desktop','OneDrive/Desktop','OneDrive/桌面','桌面'): yield os.path.join(os.path.expanduser('~'),p)
-def find():
-    """找第5课做的文件夹。放在别处的话，把路径写进同文件夹的 工作台在哪.txt。"""
-    if 'TREE_BENCH' in os.environ: return os.environ['TREE_BENCH'] or None
-    note=os.path.join(os.path.dirname(os.path.abspath(__file__)),'工作台在哪.txt')
-    if os.path.exists(note):
-        p=open(note,encoding='utf-8-sig').read().strip().strip('"')
-        if os.path.isdir(p): return p
+def usual():
+    """第5课的工作台平时放在哪。只用来认出旧版自动接上时留下的记录，不会自动去接。"""
     for d in desktops():
         p=os.path.join(d,'AI成果','一周工作台')
         if os.path.exists(os.path.join(p,'index.html')): return p
-BENCH=find()
+    return ''
+def note():
+    """工作台在哪.txt 里写的文件夹。没有这个文件，就是还没接上。"""
+    if 'TREE_BENCH' in os.environ: return os.environ['TREE_BENCH']
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'工作台在哪.txt'),'rb') as f: b=f.read()
+    except OSError: return ''
+    s=plain(b).replace('\ufeff','').strip().split('\n')[0].strip().strip('"\'').strip()
+    if sys.platform=='win32': s=re.sub(r'^/(?:mnt/)?([a-zA-Z])/',r'\1:/',s)  # AI 有时写成 /c/Users/… 这种样子
+    return os.path.normpath(os.path.expandvars(os.path.expanduser(s))) if s else ''
+def plain(b):
+    """Windows 上不同办法写出来的文字编码不一样，挨个认。"""
+    if b[:2] in (b'\xff\xfe',b'\xfe\xff'): return b.decode('utf-16','ignore')
+    if b'\0' in b: return b.decode('utf-16-le','ignore')
+    for e in ('utf-8','gbk'):
+        try: return b.decode(e)
+        except ValueError: pass
+    return b.decode('utf-8','ignore')
+NOTE='';BENCH=None;LOST=False
+def find():
+    """看一眼接没接上。写好或删掉 工作台在哪.txt，一两秒内就生效，不用重开。"""
+    global NOTE,BENCH,LOST
+    p=note();ok=bool(p) and os.path.exists(os.path.join(p,'index.html'))
+    if p!=NOTE: _seen[0]=0
+    NOTE,BENCH,LOST=p,p if ok else None,bool(p) and not ok
+    return BENCH
+def switch(c):
+    """接上、断开、换一个工作台：两边的编号会撞，先把原来那份的发水记录收好，换回来时再拿出来。"""
+    r=c.execute("select value from settings where name='src'").fetchone()
+    if r is None:
+        old=usual() if c.execute("select 1 from earned").fetchone() and not c.execute("select 1 from tasks").fetchone() else ''
+        c.execute("insert into settings values('src',?)",(old,))
+    else: old=r[0]
+    if old==NOTE: return
+    c.execute("update earned set id=?||'|'||id where instr(id,'|')=0",(old,))
+    c.execute("update earned set id=substr(id,?) where substr(id,1,?)=?",(len(NOTE)+2,len(NOTE)+1,NOTE+'|'))
+    c.execute("update settings set value=? where name='src'",(NOTE,))
 def source():
     with open(os.path.join(BENCH,'index.html'),encoding='utf-8-sig') as f: return f.read()
 def code():
@@ -50,7 +82,7 @@ def page(key):
     s=source();tag='<script>window.__k=%s</script><script src="/hook.js"></script>'%json.dumps(key)
     m=re.search(r'<head[^>]*>',s,re.I);return s[:m.end()]+tag+s[m.end():] if m else tag+s
 # ---------- 工作台自己有数据库：直接用它的本子 ----------
-_seen=[0,None]
+find()
 def book_file():
     """在工作台文件夹里找数据库，认出哪张表是任务表。返回（文件, 表名, 列名）。"""
     if not BENCH: return None
@@ -80,6 +112,7 @@ def running():
     return _up[1]
 def items(c):
     """不管任务存在哪，都整理成一个样子：id、text、done、due、day（哪天做完）。"""
+    if LOST: return []
     f=book_file()
     if f: a=rows(f)
     elif BENCH: a=(tasks_in(c) or (0,0,[]))[2]
@@ -127,7 +160,11 @@ def settle(c,get,put,today):
     have=dict(c.execute("select id,day from earned").fetchall());n=int(get(c,'drops'))
     for t in items(c):
         i=t['id']
-        if t['done'] and i not in have: c.execute("insert into earned(id,day,text) values(?,?,?)",(i,(t['day'] if t['day'] or first else today),t['text']));n+=1
+        if t['done'] and i not in have:
+            # 工作台被复制、改名、挪走后，同一件事在原来那本里发过水：记录挪过来，不再发
+            old=c.execute("select id from earned where text!='' and text=? and instr(id,'|')>0 and substr(id,instr(id,'|')+1)=?",(t['text'],i)).fetchone()
+            if old: c.execute("update earned set id=? where id=?",(i,old[0]))
+            else: c.execute("insert into earned(id,day,text) values(?,?,?)",(i,(t['day'] if t['day'] or first else today),t['text']));n+=1
         elif t['done'] and have[i]=='取消': c.execute("update earned set day=?,text=? where id=?",(today,t['text'],i))
         elif not t['done'] and i in have and have[i]!='取消':
             if n>0: c.execute("delete from earned where id=?",(i,));n-=1

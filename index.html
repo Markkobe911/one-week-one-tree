@@ -8,7 +8,7 @@ body{display:flex;flex-direction:column;background:linear-gradient(180deg,var(--
 #stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
 #pick{position:absolute;top:max(14px,env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:2}
 #pick button{border:0;white-space:nowrap;font:500 14px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:99px;background:#ffffffa8;color:var(--ink)}
-#pick{overflow-x:auto;justify-content:safe center;padding:0 12px;scrollbar-width:none}#pick::-webkit-scrollbar{display:none}@media(max-width:480px){#pick{gap:5px}#pick button{padding:10px 11px}}
+#pick{overflow-x:auto;justify-content:safe center;padding:0 12px;scrollbar-width:none}#pick::-webkit-scrollbar{display:none}@media(max-width:480px){#pick{gap:4px;padding:0 8px}#pick button{padding:10px 9px;font-size:13px}}
 #pick button.on{background:var(--acc);color:#fff}
 #sheet{flex:1;min-height:0;background:var(--sheet);border-radius:26px 26px 0 0;padding:18px 22px max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column}
 h1{font:600 20px/1 "Songti SC",serif;margin:0;display:flex;justify-content:space-between;align-items:baseline}
@@ -29,6 +29,10 @@ form button{border:0;border-radius:14px;width:62px;background:var(--acc);color:#
 #qr.on{display:flex;align-items:center;gap:16px;margin-top:18px;padding-top:18px;border-top:1px solid #00000012;font-size:16px;line-height:1.5}#qr svg{width:128px;height:128px;flex:none;border-radius:10px}}
 #act{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px;z-index:2}
 #act button{border:0;border-radius:99px;height:44px;padding:0 20px;font:500 16px/1 "PingFang SC",sans-serif;background:var(--acc);color:#fff;white-space:nowrap}#act button:disabled{background:#ffffffb8;color:var(--ink)}#act #lb{display:none}
+#big{position:absolute;left:12px;right:12px;top:66px;text-align:center;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .45s cubic-bezier(.2,.8,.2,1);z-index:2;color:var(--on);font:600 23px/1.3 "Songti SC","SimSun",serif;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 10px var(--b1),0 0 22px var(--b1)}#big.on{opacity:1;transform:none}@media(min-width:900px){#big{top:104px;font-size:38px}}
+.desk #big{top:22px;left:50%;right:auto;max-width:84%;translate:-50% 0;font-size:17px;color:var(--ink);background:#fff;border-radius:99px;padding:7px 18px;text-shadow:none;box-shadow:0 2px 8px #0000002e}
+.fly{position:fixed;z-index:4;pointer-events:none}#gb.has{display:flex;align-items:center;justify-content:center;gap:0;height:58px;line-height:1;padding:0 10px}#gb.has i{font-style:normal;white-space:nowrap;margin-left:8px}#gb img{width:50px;height:50px;margin:0 -5px}
+#goal{display:block;margin-top:4px;font-size:12px;font-weight:400;opacity:.85}
 #gd{font-size:14px;opacity:.7;line-height:1.5}#gd:not(:empty){padding-top:8px}
 @media(min-width:900px){#act{bottom:34px}#act button{height:56px;padding:0 32px;font-size:20px}}
 .desk,.desk body{background:none!important;user-select:none;-webkit-user-select:none;cursor:default}.desk #pick,.desk #qr{display:none!important}.desk #stage{position:absolute;inset:0 0 50px}
@@ -40,11 +44,11 @@ li small{font-size:13px;opacity:.6;white-space:nowrap}li small.late{color:#b3261
 .pin body{background:linear-gradient(180deg,var(--b1),var(--b2))!important}
 #pick button.lk{background:#ffffff4d;border:1.4px dashed color-mix(in srgb,var(--ink) 40%,transparent)}
 .top{flex-wrap:wrap}.top a,.top button{flex:1 1 40%}.top .hot{flex-basis:100%;background:var(--acc);border-color:var(--acc);color:#fff}
-#yard{display:none;position:fixed;inset:0;z-index:5;overflow-y:auto;background:linear-gradient(180deg,var(--b1),var(--b2))}#yard.on{display:block}
+#yard{color:var(--on,var(--ink));display:none;position:fixed;inset:0;z-index:5;overflow-y:auto;background:linear-gradient(180deg,var(--b1),var(--b2))}#yard.on{display:block}
 #yard header{position:sticky;top:0;z-index:2;display:flex;align-items:baseline;gap:14px;padding:max(20px,env(safe-area-inset-top)) 22px 14px;background:linear-gradient(var(--b1) 70%,transparent)}h2{font:600 24px/1.3 "Songti SC","SimSun",serif;margin:0}#yard header p{margin:0;flex:1;font-size:15px;opacity:.75}
 .bk{border:0;border-radius:99px;height:42px;padding:0 20px;background:var(--acc);color:#fff;font:500 15px/1 "PingFang SC","Microsoft YaHei",sans-serif}
 .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));padding:4px 14px 60px;max-width:1240px;margin:auto}
-.pot{border:0;background:none;padding:0 0 26px;color:var(--ink);font-family:inherit;display:flex;flex-direction:column;align-items:center;cursor:pointer}.pot img{width:100%;aspect-ratio:1;display:block;transition:transform .35s cubic-bezier(.2,.8,.2,1);transform-origin:50% 88%}.pot:hover img,.pot:focus-visible img{transform:scale(1.05)}
+.pot{border:0;background:none;padding:0 0 26px;color:inherit;font-family:inherit;display:flex;flex-direction:column;align-items:center;cursor:pointer}.pot img{width:100%;aspect-ratio:1;display:block;transition:transform .35s cubic-bezier(.2,.8,.2,1);transform-origin:50% 88%}.pot:hover img,.pot:focus-visible img{transform:scale(1.05)}
 .pot img+b::before{content:'';display:block;height:9px;margin-bottom:12px;background:linear-gradient(#7d4c39,#5d3628);box-shadow:0 7px 9px -5px #3b1f174d}.pot b{width:100%;font:600 15px/1.3 inherit;font-family:inherit}.pot small{font-size:13px;opacity:.7;margin-top:3px}
 #card{display:none;position:fixed;inset:0;z-index:6;background:color-mix(in srgb,var(--ink) 45%,transparent);align-items:flex-end;justify-content:center}#card.on{display:flex}
 #card>div{position:relative;width:100%;max-width:520px;max-height:86%;overflow-y:auto;background:var(--sheet);border-radius:26px 26px 0 0;padding:24px 22px max(24px,env(safe-area-inset-bottom))}#card h2{font-size:21px;padding-right:44px}
@@ -53,7 +57,7 @@ li small{font-size:13px;opacity:.6;white-space:nowrap}li small.late{color:#b3261
 .op,.go{display:block;width:100%;min-height:50px;border-radius:14px;font:500 16px/1.4 "PingFang SC","Microsoft YaHei",sans-serif;padding:10px 16px;margin-top:10px;cursor:pointer;color:var(--ink)}.op{text-align:left;border:1.4px solid color-mix(in srgb,var(--acc) 35%,#fff);background:none}.op.yes{background:#dff0dc;border-color:#5b9a5a;opacity:1}.op.no{background:#fae3df;border-color:#c9604f}.op:disabled:not(.yes):not(.no){opacity:.5}.go{border:0;background:var(--acc);color:#fff}
 @media(min-width:900px){#card{align-items:center}#card>div{border-radius:26px;padding:32px}.shelf{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));padding:10px 40px 80px}#yard header{padding:32px 48px 18px}h2{font-size:32px}}
 </style></head><body>
-<div id="stage"><div id="pick"></div><div id="act"><button id="wb"></button><button id="lb">清单</button></div></div>
+<div id="stage"><div id="pick"></div><div id="act"><button id="wb"></button><button id="lb">清单</button></div><div id="big" role="status"></div></div>
 <div id="sheet"><h1>今天要做的<span id="n"></span></h1><ul id="list"></ul><form id="f"><input id="i" type="text" placeholder="加一件事" maxlength="60"><button>加上</button></form><div class="top" id="top"></div><div id="gd"></div><div id="msg" role="status"></div><div id="qr"></div></div>
 <div id="yard"></div><div id="card"></div>
 <script src="three.min.js"></script><script src="树种.js"></script>
@@ -75,7 +79,7 @@ const LD=V(-.55,.95,.6).normalize();
 scene.add(new THREE.HemisphereLight('#ffffff','#d8b9a8',1.5));
 const sun=new THREE.DirectionalLight('#fff1dc',2.3);sun.position.copy(LD).multiplyScalar(9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=9;sun.shadow.bias=-.0006;sun.shadow.normalBias=.02;
 Object.assign(sun.shadow.camera,{left:-3.4,right:3.4,top:4,bottom:-3});scene.add(sun);
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.15,color:'#5a2f35'}));floor.rotation.x=-Math.PI/2;floor.position.y=-.86;floor.receiveShadow=true;scene.add(floor);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.15,color:'#5a2f35'}));floor.rotation.x=-Math.PI/2;floor.position.y=-.86;floor.receiveShadow=true;floor.visible=!DESK;scene.add(floor);
 const world=new THREE.Group();scene.add(world);
 const std=(c,r=.8,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:r},o));
 const add=(g,m,p,cast=true)=>{const o=new THREE.Mesh(g,m);o.castShadow=cast;o.receiveShadow=true;(p||world).add(o);return o};
@@ -106,28 +110,93 @@ function water(dt){puls=Math.max(0,puls-dt*1.6);poke=Math.max(0,poke-dt*1.1);if(
  const p=pour[0];p.t+=dt*(pour.length>2?2:1);const t=p.t,a=ease(clamp(t/.4)),b=ease(clamp((t-.3)/.35)),c=ease(clamp((t-1.55)/.4)),tilt=b*(1-c);
  can.visible=true;can.scale.setScalar(Math.max(.001,1.15*a*(1-c)));can.position.set(1.12+.35*(1-a)+.3*c,.92+.25*(1-a)+.2*c,.95);can.rotation.set(0,.25,.72*tilt);can.updateMatrixWorld();TIP.set(-.66,.31,0).applyMatrix4(can.matrixWorld);
  dropM.visible=true;for(let i=0;i<DN;i++){const k=(i*.618)%1,k2=(i*.7549)%1,born=.6+(i+k2*3)/DN*.93,u=t-born;O.rotation.set(0,0,0);if(u<0)O.scale.setScalar(0);else{O.position.set(TIP.x-(.30+.42*k)*u,TIP.y+(k-.5)*.1-.1*u-2.6*u*u,TIP.z+(k2-.5)*.12+(k2-.7)*.5*u);O.scale.setScalar(O.position.y<.06?0:.55+.5*k2);O.scale.y*=1.5}O.updateMatrix();dropM.setMatrixAt(i,O.matrix)}dropM.instanceMatrix.needsUpdate=true;
- if(t>2){pour.shift();puls=1;if(S.water-pour.length>S.full){dress(tree,cur,S.water-pour.length,S.gold,S.full);celebrate(60)}}}
+ if(t>2){pour.shift();puls=1;label(tree,S.water-pour.length,S.crop,1);if(S.water-pour.length>S.full){dress(tree,cur,S.water-pour.length,S.gold,S.full);celebrate(60)}if(!pour.length&&S.water>=S.full){draw();if(calm)say_(tree.tags.length+' 件事，长成了这棵树');else fin={t:0}}}}
 
 // ===== 叶子形状 =====
 function leafGeo(k){const s=new THREE.Shape();
- if(k==='flower'){const N=60;for(let i=0;i<=N;i++){const a=i/N*6.2832,q=Math.abs(Math.cos(a*2.5)),r=.34+.66*Math.pow(q,.55)-(q>.985?.13:0);s[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}}
+ if(k==='willow'){s.moveTo(0,0);s.quadraticCurveTo(.24,.36,.04,1);s.quadraticCurveTo(-.19,.5,0,0)}
+ else if(k==='flower'){const N=60;for(let i=0;i<=N;i++){const a=i/N*6.2832,q=Math.abs(Math.cos(a*2.5)),r=.34+.66*Math.pow(q,.55)-(q>.985?.13:0);s[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}}
  else if(k==='fan'){s.moveTo(0,-1);s.quadraticCurveTo(-.3,-.2,-1,.3);s.quadraticCurveTo(-.7,.95,-.08,.85);s.lineTo(0,.45);s.lineTo(.08,.85);s.quadraticCurveTo(.7,.95,1,.3);s.quadraticCurveTo(.3,-.2,0,-1)}
  else if(k==='maple'){const L=[[.5,-150],[.75,-28],[1,18],[1.15,52],[1.25,90],[1.15,128],[1,162],[.75,208]];s.moveTo(0,-.45);for(let i=1;i<L.length;i++){const[a,b]=[L[i][0],L[i][1]*Math.PI/180];s.lineTo(Math.cos(b)*a,Math.sin(b)*a);if(i<L.length-1){const c=(L[i][1]+L[i+1][1])/2*Math.PI/180;s.lineTo(Math.cos(c)*.42,Math.sin(c)*.42)}}s.lineTo(0,-.45)}
  else{const g=[];for(let i=0;i<7;i++){const a=(i-3)*.36,x=Math.sin(a),y=Math.cos(a),w=.05;g.push(-w*y,w*x,0,w*y,-w*x,0,x,y,.12*(i%2?1:-1))}const b=new THREE.BufferGeometry();b.setAttribute('position',new THREE.Float32BufferAttribute(g,3));b.computeVertexNormals();return b}
  const g=new THREE.ShapeGeometry(s,6),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,.22*(p.getX(i)**2+p.getY(i)**2));g.computeVertexNormals();return g}
+
+// ===== 节日：灯笼、烟花、花盆上的字（树种里写 lamp/fire/sign 才有） =====
+const tex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new THREE.CanvasTexture(c);if('colorSpace' in t)t.colorSpace='srgb';else t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t};
+const dot=tex(128,128,x=>{const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.3,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128)});
+const LG=new THREE.LatheGeometry([[0,-.075],[.045,-.072],[.084,-.045],[.098,0],[.084,.045],[.045,.072],[0,.075]].map(p=>new THREE.Vector2(p[0],p[1])),28),CG=new THREE.CylinderGeometry(1,1,1,16),
+ LM=std('#e5342a',.5,{emissive:'#b5170c',emissiveIntensity:.75}),GM=std('#ffcf55',.35,{emissive:'#8a5a00',emissiveIntensity:.6}),GL=new THREE.SpriteMaterial({map:dot,color:'#ffa23c',transparent:true,opacity:.62,depthWrite:false});
+function lantern(G,at,ext){const g=new THREE.Group(),part=(geo,m,y,r,h)=>{const o=new THREE.Mesh(geo,m);o.position.y=y-ext;if(r)o.scale.set(r,h,r);o.castShadow=true;g.add(o)};
+ part(CG,GM,ext/2-.055,.006,.11+ext);part(CG,GM,-.116,.048,.022);part(LG,LM,-.195);part(CG,GM,-.274,.048,.022);part(CG,GM,-.312,.007,.056);part(CG,LM,-.355,.018,.04);
+ const s=new THREE.Sprite(GL);s.position.set(0,-.195-ext,0);s.scale.setScalar(.52);g.add(s);g.position.copy(at);g.visible=false;G.add(g);return g}
+// 挂在哪：先长出来的枝先挂，彼此隔开；第 i 盏对应浇了 i+1 滴时树的大小
+function spots(pads,near){const out=P=>near?V(P.p.x*1.04,P.p.y+.03,P.p.z+P.s*.44):V(P.p.x*1.08,P.p.y-.11,P.p.z+P.s*.34),rest=pads.slice(1).map(P=>({P,at:out(P)})),got=[V(pads[0].p.x+.14,pads[0].p.y-.08,pads[0].p.z+.24)];
+ for(let i=1;i<18&&rest.length;i++){const g=size_(i+1)/MAX;let c=rest.filter(e=>e.P.b<=g+.02);if(!c.length)c=[rest.reduce((a,b)=>b.P.b<a.P.b?b:a)];
+  const score=e=>Math.min(...got.map(q=>Math.hypot(e.at.x-q.x,e.at.y-q.y,(e.at.z-q.z)*.5)))+e.at.z*.25,best=c.reduce((a,b)=>score(b)>score(a)?b:a);got.push(best.at);rest.splice(rest.indexOf(best),1)}
+ return got}
+const hang=(G,pads)=>spots(pads).map((at,i)=>({g:lantern(G,at,Math.min([.02,.2,.08,.3,.14,.0,.24][i%7],Math.max(0,at.y-.7))),s:0,to:0,ph:i*1.9}));
+function lamps(t,dt,time){if(!t.lamps)return;const k=1/Math.sqrt(t.G.scale.x||1);for(const l of t.lamps){l.s+=(l.to-l.s)*Math.min(1,dt*6);l.g.visible=l.s>.02;l.g.scale.setScalar(Math.max(.001,l.s*k*(1+.35*Math.sin(Math.min(1,l.s)*3.1416))));l.g.rotation.z=calm?0:Math.sin(time*1.5+l.ph)*.09}}
+// ===== 做完一件，枝头就开一簇：用这棵树自己的花叶，开得更大、颜色更浓；点它能看是哪件事（元旦款亮灯笼） =====
+// 每种叶形怎么聚成一簇：[往外歪多少, 朝哪个方向, 大小, 深浅 0深～1亮]
+const BLOOM={fan:'#e2740c',maple:'#ffb52e',needle:'#eef29a',willow:'#f4d95a',樱花:'#e04a7c',雪梅:'#fffdf8',蓝花楹:'#5a34c4'}; // 没写到的花瓣形用本树最深的花色
+function bloomGeo(K,name){const P=[],C=[],c0=new THREE.Color(K.bloom||BLOOM[name]||BLOOM[K.shape]||K.dark),hi=c0.clone().lerp(new THREE.Color(K.lite),.45),lo=c0.clone().lerp(new THREE.Color(K.dark),.6).multiplyScalar(.86),c=new THREE.Color(),v=V(0,0,0),m=new THREE.Matrix4(),e=new THREE.Euler();
+ // 一片：g 形状，fix 先挪到叶柄在原点，再缩放、转、放好；从中心往外由深到浅
+ const put=(g,sz,rx,ry,rz,at,tone,ord)=>{g=g.index?g.toNonIndexed():g;const p=g.attributes.position;e.set(rx,ry,rz,ord||'XYZ');m.makeRotationFromEuler(e);let far=0;for(let i=0;i<p.count;i++)far=Math.max(far,Math.hypot(p.getX(i),p.getY(i)));
+  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const d=Math.min(1,Math.hypot(v.x,v.y)/far);c.copy(lo).lerp(c0,Math.min(1,d*1.7)).lerp(hi,tone*d);v.multiplyScalar(sz).applyMatrix4(m).add(at);P.push(v.x,v.y,v.z);C.push(c.r,c.g,c.b)}};
+ const L=()=>leafGeo(K.shape),z=K.size;
+ if(K.shape==='flower'){const eye=new THREE.Color('#ffe08a');
+  for(const[x,y,q,r,sz,tn]of[[0,0,.05,.2,1.55,.45],[-1.75,-.75,-.02,1.1,1.15,.25],[1.6,-1,-.01,.5,1.2,.7],[.75,1.55,-.03,2.1,1,.55]]){const at=V(x*z,y*z,q),rx=-y*.32,ry=x*.32;put(L(),z*sz,rx,ry,r,at,tn);put(L(),z*sz*.62,rx,ry,r+.63,V(at.x,at.y,at.z+.014),Math.min(1,tn+.35));
+   for(let i=0;i<6;i++){const a=i*1.047+r,R=i?z*sz*.2:0,g=new THREE.CircleGeometry(z*.1,8),n=P.length;put(g,1,0,0,0,V(at.x+Math.cos(a)*R,at.y+Math.sin(a)*R,at.z+.034),0);for(let j=n;j<P.length;j+=3){C[j]=eye.r;C[j+1]=eye.g;C[j+2]=eye.b}}}}
+ else if(K.shape==='needle'){for(const[x,y,q]of[[0,.1,1.15],[-.95,-.15,.85],[.9,-.25,.95]])for(let i=0;i<13;i++){const a=(i-6)*.24;put(L(),z*q,(i%3-1)*.4,0,-a,V(x*z*.9+Math.sin(a)*.01,y*z*.9+.03,.03+.012*(i%4)),.1+.8*((i*5)%7)/6)}}
+ else if(K.shape==='willow'){for(const[x,n,ln]of[[-.035,13,.44],[.03,15,.54],[.085,9,.32]])for(let i=0;i<n;i++){const t=i/(n-1),sd=i%2?1:-1;put(L(),z*(1.45-.5*t),(i%3-1)*.4,0,3.1416+sd*(.55-.3*t),V(x+.03*Math.sin(t*4+x*40),.06-ln*t,.03+.01*(i%3)),.1+.8*((i*3)%5)/4)}}
+ else{const fan=K.shape==='fan';for(const[x,y,q,r,sz,tn]of fan?[[-1.35,.35,0,2.1,1.08,.2],[1.15,.5,.01,-2,1.02,.65],[-.1,-.85,.03,3.3,1.25,.4],[.25,1.2,.02,.3,.92,.85]]:[[-1.35,-.35,0,2.3,1.2,.3],[1.3,-.55,.015,-2.1,1.25,.75],[0,.35,.05,.25,1.35,.5]])put(L(),z*sz,-y*.22,x*.22,r,V(x*z,y*z,q),tn)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));return g}
+const HM=()=>new THREE.SpriteMaterial({map:dot,color:'#fff0b8',transparent:true,opacity:0,depthWrite:false});
+function drop(t){for(const g of t.tags||[]){t.G.remove(g.o);g.m.dispose();g.h.material.dispose()}t.tags=[]}
+function label(t,n,list,fly){list=(list||[]).slice(0,Math.min(12,Math.max(0,Math.floor(n))));if(t.tags.length>list.length||t.tags.some((g,i)=>g.x!==list[i]))drop(t);if(!t.bloom)t.bloom=bloomGeo(t.K,t.name);
+ for(let i=t.tags.length;i<list.length;i++){const o=new THREE.Group(),m=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}),h=new THREE.Sprite(HM()),b=new THREE.Mesh(t.bloom,m);b.castShadow=true;b.rotation.z=t.K.shape==='willow'?0:t.K.shape==='needle'?(i%3-1)*.25:i*1.3;h.scale.setScalar(.7);o.add(b,h);t.G.add(o);
+  t.tags.push({o,m,h,x:list[i],at:t.at[i]||t.at[0],e:t.on[i]||t.on[0],f:fly&&!calm?0:1,hit:0,ph:i*1.7,k:[1,.86,.94,.8,.9][i%5]});if(fly)say_(list[i],2300)}}
+const P0=V(0,0,0),P1=V(0,0,0),ZZ=V(0,0,1);
+// 一簇花长在叶团表面、朝外；刚做完时从花苞慢慢张开
+function tags(t,dt,time){const q=Math.pow(t.G.scale.x||1,-.35);t.tags.forEach((g,i)=>{const was=g.f;g.f=Math.min(1,g.f+dt/1.3);if(was<1&&g.f>=1)g.hit=1;g.hit=Math.max(0,g.hit-dt*1.4);const pop=Math.sin(g.hit*3.1416),open=g.f<1?Math.max(.001,back(g.f)):1;
+  P0.copy(g.e.now||g.at);P1.copy(P0).sub(g.e.o).normalize();if(t.K.shape==='willow'&&!i)P0.lerp(g.e.o,.8);else P0.addScaledVector(P1,.05);P1.z+=.75;if(t.K.shape==='willow')P1.y=0;P1.normalize();g.o.position.copy(P0);g.o.quaternion.setFromUnitVectors(ZZ,P1);g.o.visible=!t.lamps;g.o.scale.setScalar(q*g.k*open*(1+.4*pop));if(!calm)g.o.rotateZ(Math.sin(time*1.3+g.ph)*.05);
+  g.h.material.opacity=.55*pop;if(t.lamps&&pop>.05&&t.lamps[i])t.lamps[i].s=1+.75*pop})}
+// 上面那一行字
+const say_=(x,ms)=>{const e=$('#big');e.classList.remove('on');void e.offsetWidth;e.textContent=x;e.classList.add('on');clearTimeout(say_.t);say_.t=setTimeout(()=>e.classList.remove('on'),ms||2600)};
+// 点花：离手指最近的那簇说出它是哪件事
+function pick(x,y){const b=R.domElement.getBoundingClientRect();let best=null,d=30;for(const g of tree.tags){g.o.children[0].getWorldPosition(P0).project(cam);const q=Math.hypot((P0.x+1)/2*b.width+b.left-x,(1-P0.y)/2*b.height+b.top-y);if(q<d){d=q;best=g}}if(best){best.hit=1;say_(best.x)}return!!best}
+// 长成那一刻：树慢慢转一圈，花一簇簇亮，念完十二件放烟花
+let fin=null;const GAP=.42;
+function finale(dt){if(!fin)return;const n=tree.tags.length,a=fin.t;fin.t+=dt;const at=2.2,end=at+n*GAP;if(a>=at&&a<end){const u=(a-at)/(end-at);rot+=dt*6.2832/(end-at)*1.5*(1-Math.pow(2*u-1,2))}
+ for(let i=0;i<n;i++)if(a<at+i*GAP&&fin.t>=at+i*GAP){tree.tags[i].hit=1;say_(tree.tags[i].x)}
+ if(a<end+.3&&fin.t>=end+.3){tree.tags.forEach(g=>g.hit=1);say_(n?n+' 件事，长成了这棵树':'长成一棵'+S.sp,5200);celebrate(320)}if(fin.t>end+7)fin=null}
+// 收走的树飞进「园子」那一格；小窗里没有那一格，就往下飞走
+function fly(g){if(calm)return;const im=new Image();im.src=photo(g);im.className='fly';const st=stage.getBoundingClientRect(),w=st.height*(4.46/(2*Math.tan(cam.fov/2*Math.PI/180)*Math.hypot(cam.position.z,cam.position.y-1))),gb=$('#gb'),to=gb&&gb.offsetParent?(gb.querySelector('img')||gb).getBoundingClientRect():{left:st.left+st.width/2-20,top:st.bottom-10,width:40,height:40};
+ P0.set(0,.86,0).project(cam);const x=st.left+(P0.x+1)/2*st.width,y=st.top+(1-P0.y)/2*st.height;Object.assign(im.style,{width:w+'px',left:x-w/2+'px',top:y-w/2+'px'});document.body.append(im);const dx=to.left+Math.min(to.width,to.height)/2-x,dy=to.top+to.height/2-y,k=48/w,first=gb&&gb.querySelector('img');if(first)first.style.opacity=0;
+ const an=im.animate([{transform:'none',offset:0},{transform:'translateY(-14px) scale(1.04)',offset:.22,easing:'cubic-bezier(.5,0,.2,1)'},{transform:`translate(${dx}px,${dy}px) scale(${k})`,opacity:first?1:0,offset:1}],{duration:1500,easing:'ease-out'});an.onfinish=()=>{im.remove();const f=$('#gb img');if(f){f.style.opacity=1;f.animate([{transform:'scale(1.35)'},{transform:'none'}],{duration:350,easing:'ease-out'})}}}
+const sky=new THREE.Group();scene.add(sky);let next=.3;
+function fireworks(dt){const on=tree&&(tree.K.fire||fin&&fin.t>2.2+tree.tags.length*GAP)&&!calm;if(on&&(next-=dt)<0){next=.55+Math.random()*.9;const N=96,p=new Float32Array(N*3),v=[],side=Math.random()<.5?-1:1,x=side*(.55+Math.random()*.85),y=1.75+Math.random()*.75;
+   for(let i=0;i<N;i++){const a=Math.random()*6.283,z=Math.random()*2-1,q=Math.sqrt(1-z*z),s=(i%4?.95:.55)*(.85+Math.random()*.25);v.push([Math.cos(a)*q*s,Math.sin(a)*q*s,z*s*.3]);p.set([x,y,-1.1],i*3)}
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));const m=new THREE.Points(g,new THREE.PointsMaterial({map:dot,color:(DESK?['#ffab00','#ff3b30','#ff3d8b','#168eff','#8e4dff']:['#ffd45c','#ff6f61','#ffffff','#7fd8ff','#ffa6d5'])[Math.random()*5|0],size:.17,transparent:true,depthWrite:false}));m.userData={v,t:0};sky.add(m)}
+ for(const m of[...sky.children]){const u=m.userData,a=m.geometry.attributes.position;u.t+=dt;u.v.forEach((v,i)=>{const d=Math.exp(-u.t*2.1);a.setXYZ(i,a.getX(i)+v[0]*d*dt*1.5,a.getY(i)+(v[1]*d*1.5-.16*u.t)*dt,a.getZ(i)+v[2]*d*dt)});a.needsUpdate=true;m.material.opacity=clamp((1.9-u.t)/.8);
+  if(u.t>1.9||!on){sky.remove(m);m.geometry.dispose();m.material.dispose()}}}
+let plate=null;
+function sign(K){if(plate){world.remove(plate);plate.geometry.dispose();plate.material.map.dispose();plate.material.dispose();plate=null}if(!K.sign)return;const d=new Date(),txt=(d.getMonth()>5?d.getFullYear()+1:d.getFullYear())+' '+K.sign;
+ const map=tex(1024,288,x=>{x.fillStyle='#c4261f';x.beginPath();x.roundRect?x.roundRect(8,8,1008,272,40):x.rect(8,8,1008,272);x.fill();x.lineWidth=12;x.strokeStyle='#ffd266';x.stroke();x.fillStyle='#ffe08a';x.font='600 124px "Songti SC","STSong","SimSun",serif';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,512,152,950)});
+ const len=1.05;plate=new THREE.Mesh(new THREE.CylinderGeometry(1.012,.918,.29,64,1,true,.35-len/2,len),new THREE.MeshBasicMaterial({map,transparent:true}));plate.position.y=-.295;plate.scale.z=.72;world.add(plate)}
 
 // ===== 长一棵树：主干 → 枝 → 小枝 → 叶团 =====
 let tree=null,cur=0;const FN=46;let burst=null;const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=t=>1-Math.pow(1-t,3),back=t=>{t=clamp(t);return 1+2.2*Math.pow(t-1,3)+1.2*Math.pow(t-1,2)};
 function tube(curve,r0,r1,seg,flare){const g=new THREE.TubeGeometry(curve,seg,1,10,false),p=g.attributes.position,c=V(0,0,0),v=V(0,0,0);
  for(let i=0;i<=seg;i++){const t=i/seg,r=(r0+(r1-r0)*Math.pow(t,.8))*(1+(flare||0)*Math.pow(1-t,7));curve.getPointAt(t,c);for(let j=0;j<=10;j++){const k=i*11+j;v.fromBufferAttribute(p,k).sub(c);const rough=1+.10*Math.sin(j*2*Math.PI/10*3+t*13)+.05*Math.sin(t*46+j%10);v.multiplyScalar(r*rough).add(c);p.setXYZ(k,v.x,v.y,v.z)}}
  g.computeVertexNormals();return g}
-function build(name){const K=SPECIES[name],r=rng(name==='青松'?23:name==='红枫'?11:name==='银杏'?4:name==='雪梅'?31:7),G=new THREE.Group(),branches=[],leaves=[];
+function build(name){const K=SPECIES[name],r=rng(name==='青松'?23:name==='红枫'?11:name==='银杏'?4:name==='雪梅'?31:7),G=new THREE.Group(),branches=[],leaves=[],weep=K.shape==='willow',vines=[];
  const c0=new THREE.Color(K.bark[0]),barkMat=std(c0.lerp(new THREE.Color(K.bark[1]),.45),.95);
  const H=1.95*K.rise,L=K.lean,trunk=new THREE.CatmullRomCurve3([V(0,-.02,0),V(L*.55,H*.2,.04),V(L*.75,H*.40,-.05),V(-L*.35,H*.62,.03),V(-L*.25,H*.82,.06),V(L*.25,H,0)]);
  branches.push({c:trunk,r0:.16,r1:.035,seg:46,flare:.75,b:0,o:V(0,0,0),trunk:1});
  const pads=[{p:trunk.getPointAt(1),s:.95,b:.30,u:1}];
- const N=9;for(let i=0;i<N;i++){const u=.36+.57*i/(N-1),o=trunk.getPointAt(u),a=i*2.4+.5,len=(1.12-.70*(i/(N-1)))*K.spread*(.9+r()*.2),up=(name==='银杏'?.85:name==='樱花'?.42:.16)*len+(i/N)*.12;
-  const dir=V(Math.cos(a),0,Math.sin(a)*.82),mid=o.clone().addScaledVector(dir,len*.5).add(V(0,up*.75,0)),end=o.clone().addScaledVector(dir,len).add(V(0,up,0)),cv=new THREE.CatmullRomCurve3([o,mid,end]),b=.12+.62*[0,1,3,2,5,4,6,8,7][i]/N;
+ const N=9;for(let i=0;i<N;i++){const u=.36+.57*i/(N-1),o=trunk.getPointAt(u),a=i*2.4+.5,len=(1.12-.70*(i/(N-1)))*K.spread*(.9+r()*.2),up=(weep?.62:name==='银杏'?.85:name==='樱花'?.42:.16)*len+(i/N)*.12;
+  const dir=V(Math.cos(a),0,Math.sin(a)*.82),mid=o.clone().addScaledVector(dir,len*.5).add(V(0,up*(weep?1.05:.75),0)),end=o.clone().addScaledVector(dir,len).add(V(0,up*(weep?.8:1),0)),cv=new THREE.CatmullRomCurve3([o,mid,end]),b=.12+.62*[0,1,3,2,5,4,6,8,7][i]/N;
   branches.push({c:cv,r0:.062-.028*i/N,r1:.014,seg:14,b,o});
   pads.push({p:end,s:1-.28*i/N,b:b+.08,u});
   const m=cv.getPointAt(.55),sa=a+(i%2?1:-1)*.95,e2=m.clone().add(V(Math.cos(sa)*len*.46,up*.42+.07,Math.sin(sa)*len*.40)),c2=new THREE.CatmullRomCurve3([m,m.clone().lerp(e2,.5).add(V(0,.05,0)),e2]);
@@ -136,43 +205,61 @@ function build(name){const K=SPECIES[name],r=rng(name==='青松'?23:name==='红�
  // 叶子：明暗直接算进颜色，才有一团一团蓬松的感觉
  const geo=leafGeo(K.shape),cnt=pads.length*K.n,mat=new THREE.MeshBasicMaterial({side:THREE.DoubleSide}),I=new THREE.InstancedMesh(geo,mat,cnt);I.castShadow=true;I.frustumCulled=false;
  const D=new THREE.Color(K.dark),M=new THREE.Color(K.mid),T=new THREE.Color(K.lite),col=new THREE.Color(),q1=new THREE.Quaternion(),q2=new THREE.Quaternion(),Z=V(0,0,1),n=V(0,0,0);let k=0;
- for(const P of pads){const rx=K.pad[0]*P.s,ry=K.pad[1]*P.s;for(let i=0;i<K.n;i++){n.set(r()*2-1,r()*2-1,r()*2-1).normalize();if(n.y<-.25)n.y*=-.6;n.normalize();const f=.62+.42*Math.pow(r(),.6),lump=1+.13*Math.sin(n.x*7+P.u*20)*Math.cos(n.z*6);
+ if(!weep)for(const P of pads){const rx=K.pad[0]*P.s,ry=K.pad[1]*P.s;for(let i=0;i<K.n;i++){n.set(r()*2-1,r()*2-1,r()*2-1).normalize();if(n.y<-.25)n.y*=-.6;n.normalize();const f=.62+.42*Math.pow(r(),.6),lump=1+.13*Math.sin(n.x*7+P.u*20)*Math.cos(n.z*6);
    const pos=V(n.x*rx*f*lump,n.y*ry*f*lump+ry*.25,n.z*rx*f*lump).add(P.p);
    const face=n.clone().lerp(V(r()-.5,r()*.7,r()-.5),.42).normalize();if(K.shape==='needle')face.set((r()-.5)*1.1,.25,(r()-.5)*1.1).normalize();
    q1.setFromUnitVectors(Z,face);q2.setFromAxisAngle(Z,K.shape==='needle'?(r()-.5)*.9:r()*6.283);if(K.shape==='needle')q1.setFromAxisAngle(V(0,1,0),r()*6.283);
    const lit=clamp(.5+.44*n.dot(LD)+.16*(f-.85)*2+(r()-.5)*.22);lit<.5?col.copy(D).lerp(M,lit*2):col.copy(M).lerp(T,(lit-.5)*2);
    I.setColorAt(k,col);leaves.push({pos,q:q1.clone().multiply(q2),s:K.size*(.72+r()*.55),b:P.b+r()*.13,o:P.p});k++}}
+ // 垂枝：每团叶子的位置垂下一把细长条，叶子顺着条往下长
+ else{const Y=V(0,1,0),leaf=(pos,o,dir,b,lit)=>{q1.setFromUnitVectors(Y,dir);q2.setFromAxisAngle(Y,r()*6.283);lit=clamp(lit);lit<.5?col.copy(D).lerp(M,lit*2):col.copy(M).lerp(T,(lit-.5)*2);I.setColorAt(k,col);leaves.push({pos,q:q1.clone().multiply(q2),s:K.size*(1.15+r()*.6),b,o});k++};
+  for(let i=0;i<60;i++){const d=V(r()*2-1,r()*1.4-.4,r()*2-1).normalize(),a=pads[0].p;leaf(a.clone().addScaledVector(d,.05+r()*.1),a,d,.22+r()*.1,.55+r()*.4)}
+  const m=Math.max(4,Math.round(K.n/15));
+  for(const P of pads){const nl=Math.floor((cnt-60)/pads.length/m),rx=K.pad[0]*P.s*.8;for(let j=0;j<m;j++){const a=r()*6.283,d=Math.sqrt(r())*rx,s0=V(P.p.x+Math.cos(a)*d,P.p.y+r()*K.pad[1]*P.s*.45,P.p.z+Math.sin(a)*d*.85),out=V(s0.x,0,s0.z).normalize(),wide=Math.hypot(s0.x,s0.z);
+    // 正前面的条子短一点，树干露得出来
+    const low=.16+r()*.45+(s0.z>.15&&Math.abs(s0.x)<.42?.75:0),len=Math.max(.2,(s0.y-low)*(.5+.5*r())),arch=.07+r()*.13,ph=r()*6.3,shade=(r()-.5)*.55;
+    const at=t=>V(s0.x+out.x*arch*Math.sin(Math.min(1,t*1.7)*1.5708)+Math.sin(t*5+ph)*.025,s0.y+.08*Math.sin(Math.min(1,t*3.5)*3.1416)-len*Math.pow(t,1.3),s0.z+out.z*arch*Math.sin(Math.min(1,t*1.7)*1.5708)+Math.cos(t*4+ph)*.02),born=t=>Math.min(.86,P.b-.03+t*.2);
+    for(let i=0;i<7;i++)vines.push({a:at(i/7),z:at((i+1)/7),b:born((i+1)/7)+.02});
+    const n=V(s0.x,.55,s0.z+.25).normalize(),base=.48+.4*n.dot(LD)+.2*(wide-.6)+shade;
+    for(let i=0;i<nl;i++){const t=.04+.96*(i+r()*.8)/nl,pos=at(Math.min(1,t)),dir=V(out.x*.35+(r()-.5)*1.3,-1,out.z*.35+(r()-.5)*1.3).normalize();leaf(pos,at(Math.max(0,t-.14)),dir,born(t)+r()*.04,base+(r()-.5)*.28)}}}
+  I.count=k}
  G.add(I);
+ const W=weep?new THREE.InstancedMesh(VG,std(D.clone().lerp(M,.6),.9),vines.length):null;if(W){W.castShadow=true;W.frustumCulled=false;G.add(W)}
  // 落花
  const F=K.fall?new THREE.InstancedMesh(K.snow?new THREE.SphereGeometry(.22,8,6):geo,new THREE.MeshBasicMaterial({color:K.snow?'#ffffff':K.mid,side:THREE.DoubleSide}),FN):null,fl=[];if(F){F.frustumCulled=false;for(let i=0;i<FN;i++)fl.push({x:(r()-.5)*3.2,z:(r()-.5)*2,t:r(),v:.05+r()*.05,a:r()*6});world.add(F)}
  // 复习答对开的金花；喝满以后多浇的水，变成落在盆里的花瓣
  const tops=leaves.map((e,i)=>i).filter(i=>leaves[i].pos.y>pads[0].p.y*.55&&leaves[i].pos.z>-.1&&i%7===0),gg=leafGeo('flower'),gold=new THREE.InstancedMesh(gg,new THREE.MeshBasicMaterial({color:'#ffc93c',side:THREE.DoubleSide}),60);gold.count=0;gold.frustumCulled=false;G.add(gold);
  const lit=new THREE.InstancedMesh(geo,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}),160),o=new THREE.Object3D();lit.count=0;for(let i=0;i<160;i++){const a=r()*6.283,q=Math.sqrt(.06+r()*.9)*.9;o.position.set(Math.cos(a)*q*.97,-.035+.15*Math.sqrt(1-q*q),Math.sin(a)*q*.69);o.rotation.set(-1.57+(r()-.5)*.5,(r()-.5)*.5,r()*6);o.scale.setScalar(K.size*(.6+r()*.4));o.updateMatrix();lit.setMatrixAt(i,o.matrix);lit.setColorAt(i,col.copy(M).lerp(T,r()*.7))}
- return{K,G,branches,leaves,I,F,fl,geo,gold,tops,lit}}
-function dress(t,g,water,gold,full){t.lit.count=t.K.fall?Math.min(160,Math.max(0,water-full)*14):0;const n=Math.min(60,gold*9),a=t.tops;let k=0;for(let i=0;i<n&&a.length;i++){const e=t.leaves[a[(i*37+11)%a.length]];if(e.b>g/MAX+.1)continue;O.position.copy(e.pos).addScaledVector(V(e.pos.x,.6,e.pos.z+.6).normalize(),.1);O.quaternion.setFromUnitVectors(V(0,0,1),V(e.pos.x*.5,.3,1).normalize());O.scale.setScalar(.105);O.updateMatrix();t.gold.setMatrixAt(k++,O.matrix)}t.gold.count=k;t.gold.instanceMatrix.needsUpdate=true}
-const O=new THREE.Object3D();
+ const at=spots(pads,!K.lamp),tuft=weep?60:K.n,used=new Set(),on=at.map((a,i)=>{const g=size_(i+1)/MAX;let best=null,d=1e9;if(!i&&!weep)a=V(a.x+.2,a.y,a.z);leaves.forEach((e,j)=>{if(used.has(e)||!i&&(j>=tuft||j%5))return;const q=e.pos.distanceTo(a)+Math.max(0,e.b+.06-g)*(i?4:0)+[...used].reduce((m,u)=>m+Math.max(0,.3-Math.hypot(u.pos.x-e.pos.x,u.pos.y-e.pos.y))*3,0);if(q<d){d=q;best=e}});used.add(best);return best});
+ return{K,G,branches,leaves,I,F,fl,geo,gold,tops,lit,W,vines,tuft:weep?60:K.n,lamps:K.lamp?hang(G,pads):null,name,at,on,tags:[]}}
+function dress(t,g,water,gold,full){if(t.lamps)t.lamps.forEach((l,i)=>l.to=i<Math.floor(water)?1:0);t.lit.count=t.K.fall?Math.min(160,Math.max(0,water-full)*14):0;const n=Math.min(60,gold*9),a=t.tops;let k=0;for(let i=0;i<n&&a.length;i++){const e=t.leaves[a[(i*37+11)%a.length]];if(e.b>g/MAX+.1)continue;O.position.copy(e.pos).addScaledVector(V(e.pos.x,.6,e.pos.z+.6).normalize(),.1);O.quaternion.setFromUnitVectors(V(0,0,1),V(e.pos.x*.5,.3,1).normalize());O.scale.setScalar(.105);O.updateMatrix();t.gold.setMatrixAt(k++,O.matrix)}t.gold.count=k;t.gold.instanceMatrix.needsUpdate=true}
+const O=new THREE.Object3D(),VG=new THREE.CylinderGeometry(1,1,1,4,1,true);
 function grow(l){const g=l/MAX,t=tree;t.G.scale.setScalar(.40+.60*ease(g));
- for(const q of t.branches){if(q.trunk){q.m.scale.set(.6+.4*g,1,.6+.4*g);continue}const s=back((g-q.b+.02)/.2);q.m.visible=s>.02;q.m.scale.setScalar(Math.max(s,.001))}
+ for(const [i,q] of t.branches.entries()){if(!q.trunk){const f=.4*g-.4,m=t.branches[i-(i+1)%2].o;q.m.position.set(q.o.x+m.x*f,q.o.y,q.o.z+m.z*f)}if(q.trunk){q.m.scale.set(.6+.4*g,1,.6+.4*g);continue}const s=back((g-q.b+.02)/.2);q.m.visible=s>.02;q.m.scale.setScalar(Math.max(s,.001))}
  // 刚开始只有枝头一小撮嫩叶
- t.leaves.forEach((e,i)=>{let s=back((g-e.b)/.13);if(i<t.K.n)s=Math.max(s,i%5===0?.8:0);if(s<0)s=0;O.position.copy(e.pos).lerp(e.o,1-Math.min(1,.35+s*.65));O.quaternion.copy(e.q);O.scale.setScalar(e.s*s);O.updateMatrix();t.I.setMatrixAt(i,O.matrix)});t.I.instanceMatrix.needsUpdate=true;dress(t,l,S.water-pour.length,S.gold,S.full)}
+ t.leaves.forEach((e,i)=>{let s=back((g-e.b)/.13);if(i<t.tuft)s=Math.max(s,i%5===0?.8:0);if(s<0)s=0;O.position.copy(e.pos).lerp(e.o,1-Math.min(1,.35+s*.65));(e.now||(e.now=V(0,0,0))).copy(O.position);O.quaternion.copy(e.q);O.scale.setScalar(e.s*s);O.updateMatrix();t.I.setMatrixAt(i,O.matrix)});t.I.instanceMatrix.needsUpdate=true;
+ if(t.W){const up=V(0,1,0),d=V(0,0,0);t.vines.forEach((v,i)=>{const s=clamp((g-v.b)/.08);d.copy(v.z).sub(v.a);const n=d.length();O.position.copy(v.a).addScaledVector(d,s/2);O.quaternion.setFromUnitVectors(up,d.normalize());O.scale.set(s?.0042:0,n*s*1.04,s?.0042:0);O.updateMatrix();t.W.setMatrixAt(i,O.matrix)});t.W.instanceMatrix.needsUpdate=true}
+ dress(t,l,S.water-pour.length,S.gold,S.full)}
 function celebrate(n=260){if(calm||!tree)return;endBurst();const K=tree.K,up=tree.leaves.filter(e=>e.b<cur/MAX-.05);if(!up.length)return;const m=new THREE.InstancedMesh(tree.geo,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}),n),a=[],c=new THREE.Color();m.frustumCulled=false;for(let i=0;i<n;i++){const e=up[Math.random()*up.length|0],p=e.pos.clone().multiplyScalar(tree.G.scale.x),v=V(p.x,.9+Math.random()*1.5,p.z).multiplyScalar(.75+Math.random()*.7);v.y=.8+Math.random()*1.7;a.push({p,v,a:Math.random()*6,s:K.size*(.8+Math.random()*.7)});m.setColorAt(i,c.set([K.mid,K.lite,K.dark][i%3]))}if(n<100)a.forEach(f=>f.v.multiplyScalar(.35));world.add(m);burst={m,a,t:0}}
 function endBurst(){if(burst){world.remove(burst.m);burst.m.material.dispose();burst=null}}
-function setTree(name){endBurst();if(tree){world.remove(tree.G);if(tree.F)world.remove(tree.F);world.remove(tree.lit);tree.gold.geometry.dispose();tree.branches.forEach(q=>q.m.geometry.dispose());tree.geo.dispose();tree.I.dispose&&tree.I.dispose()}
- tree=build(name);world.add(tree.G);world.add(tree.lit);const K=tree.K,c=document.documentElement.style;for(const k of['acc','b1','b2','ink'])c.setProperty('--'+k,K[k]);potMat.color.set(K.pot);cur=0;grow(0)}
+function setTree(name){endBurst();fin=null;if(tree){drop(tree);world.remove(tree.G);if(tree.F)world.remove(tree.F);world.remove(tree.lit);tree.gold.geometry.dispose();tree.branches.forEach(q=>q.m.geometry.dispose());tree.geo.dispose();tree.bloom&&tree.bloom.dispose();tree.I.dispose&&tree.I.dispose()}
+ tree=build(name);world.add(tree.G);world.add(tree.lit);const K=tree.K,c=document.documentElement.style;for(const k of['acc','b1','b2','ink'])c.setProperty('--'+k,K[k]);c.setProperty('--on',K.on||K.ink);sign(K);potMat.color.set(K.pot);cur=0;grow(0)}
 function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;const half=Math.tan(cam.fov/2*Math.PI/180),d=Math.max(2.32/half,1.8/(half*cam.aspect));const ty=WIDE.matches?1.02:1.16;const m=DESK?1:1.09,y=DESK?ty:ty-.17;cam.position.set(0,y+d*m*.2,d*m*.98);cam.lookAt(0,y,0);cam.updateProjectionMatrix()}
 addEventListener('resize',size);size();
 let rot=-.35,vr=0,drag=null;stage.addEventListener('pointerdown',e=>{if(e.target.closest('#pick,#act'))return;sx=e.screenX;sy=e.screenY;drag=e.clientX;stage.setPointerCapture(e.pointerId)});stage.addEventListener('pointermove',e=>{if(drag===null)return;if(DESK)return;vr=(e.clientX-drag)*.011;rot+=vr;drag=e.clientX});for(const k of['pointerup','pointercancel'])stage.addEventListener(k,()=>drag=null);
-let sx=0,sy=0,skip=0;stage.addEventListener('pointerup',e=>{if(!e.target.closest('#pick,#act')&&Math.hypot(e.screenX-sx,e.screenY-sy)<4){poke=1;if(!burst)celebrate(16)}});
-let armed=false;let last=performance.now();const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function tick(now){if(DESK&&!pour.length&&!burst&&!poke&&(skip^=1)){requestAnimationFrame(tick);return}const dt=Math.min(.05,(now-last)/1000);last=now;water(dt);const to=level();if(Math.abs(to-cur)>.001){const d=to-cur;cur+=Math.sign(d)*Math.min(Math.abs(d),dt*Math.max(.9,Math.abs(d)*1.5));grow(cur);if(d>0&&cur>=MAX-.001&&armed){armed=false;celebrate()}if(cur<MAX-.5)armed=true}
+let sx=0,sy=0,skip=0;stage.addEventListener('pointerup',e=>{if(!e.target.closest('#pick,#act')&&Math.hypot(e.screenX-sx,e.screenY-sy)<4){if(!pick(e.clientX,e.clientY)){poke=1;if(!burst)celebrate(16)}}});
+let last=performance.now();const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function tick(now){if(DESK&&!pour.length&&!burst&&!poke&&!fin&&!tree.tags.some(g=>g.f<1||g.hit)&&(skip^=1)){requestAnimationFrame(tick);return}const dt=Math.min(.05,(now-last)/1000);last=now;water(dt);const to=level();if(Math.abs(to-cur)>.001){const d=to-cur;cur+=Math.sign(d)*Math.min(Math.abs(d),dt*Math.max(.9,Math.abs(d)*1.5));grow(cur);}
  if(drag===null){vr*=.93;rot+=vr}world.rotation.y=rot;const t=now/1000;if(!calm){tree.G.rotation.z=Math.sin(t*.9)*.012+Math.sin(t*17)*.045*poke;const pk=(.40+.60*ease(cur/MAX));tree.G.scale.set(pk,pk*(1+Math.sin(puls*9.4)*.05*puls),pk);tree.G.rotation.x=Math.sin(t*.7+1)*.008}
  if(tree.F){const on=tree.K.snow?1:clamp((cur-3)/4),top=2.7;tree.fl.forEach((f,i)=>{f.t=(f.t+dt*f.v*(calm?0:1))%1;const y=top-f.t*(top+.8);O.position.set(f.x+Math.sin(t*.8+f.a)*.22,y,f.z+Math.cos(t*.6+f.a)*.15);O.rotation.set(t*.9+f.a,t*.6+f.a,f.a);O.scale.setScalar(tree.K.size*.8*(i<FN*on?1:0)*Math.min(1,f.t*8,(1-f.t)*8));O.updateMatrix();tree.F.setMatrixAt(i,O.matrix)});tree.F.instanceMatrix.needsUpdate=true}
  if(burst){burst.t+=dt;burst.a.forEach((f,i)=>{f.v.y-=1.5*dt;if(f.v.y<-.55)f.v.y=-.55;f.v.x*=1-.8*dt;f.v.z*=1-.8*dt;f.p.addScaledVector(f.v,dt);O.position.set(f.p.x+Math.sin(burst.t*1.7+f.a)*.12,f.p.y,f.p.z);O.rotation.set(burst.t*(1.2+i%7*.2)+f.a,burst.t*1.4+i,f.a);O.scale.setScalar(f.s*clamp((7-burst.t)/1.5)*clamp((f.p.y+.85)*4));O.updateMatrix();burst.m.setMatrixAt(i,O.matrix)});burst.m.instanceMatrix.needsUpdate=true;if(burst.t>7)endBurst()}
+ lamps(tree,dt,t);finale(dt);tags(tree,dt,t);fireworks(dt);
  R.render(scene,cam);requestAnimationFrame(tick)}
 // ===== 任务：点一下 = 给管理员递一张单子，他记进本子，再把最新的样子发回来 =====
 const K_=new URLSearchParams(location.search).get('k'),NET=location.protocol!=='file:'&&!!K_;let shown='',busy=0;
 const say=t=>$('#msg').textContent=t;
-function show(s){const j=JSON.stringify(s);if(j===shown)return;const old=S.sp,w0=S.water,g0=S.gold,first=!shown;S=s;shown=j;if(!first&&!calm)for(let i=w0;i<S.water;i++)pour.push({t:0});if(S.water<w0)pour.length=0;if(DESK&&window.webkit)webkit.messageHandlers.desk.postMessage({top:document.documentElement.classList.contains('open')?.1:.56-.5*level()/MAX,side:.08+.14*(1-level()/MAX)});if(!SPECIES[S.sp])S.sp='樱花';if(S.sp!==old||!tree)setTree(S.sp);else if(S.gold!==g0){dress(tree,cur,S.water-pour.length,S.gold,S.full);celebrate(80)}draw()}
+const j_=s=>s.water;
+function show(s){const j=JSON.stringify(s);if(j===shown)return;const b0=S.bench,old=S.sp,w0=S.water,g0=S.gold,gl0=S.garden.length,first=!shown,cut0=!first&&j_(s)<w0;S=s;shown=j;if(!first&&!calm)for(let i=w0;i<S.water;i++)pour.push({t:0});const cut=!first&&S.water<w0;if(S.water<w0){pour.length=0;}const got=cut0&&S.garden.length>gl0;if(DESK&&window.webkit)webkit.messageHandlers.desk.postMessage({top:document.documentElement.classList.contains('open')?.1:.56-.5*level()/MAX,side:document.documentElement.classList.contains('open')?0:.08+.14*(1-level()/MAX)});if(!SPECIES[S.sp])S.sp='樱花';if(S.sp!==old||!tree||cut)setTree(S.sp);else if(S.gold!==g0){dress(tree,cur,S.water-pour.length,S.gold,S.full);celebrate(80)}label(tree,S.water-pour.length,S.crop,0);draw();if(got){fly(S.garden[0]);setTimeout(()=>say_('第 '+S.garden.length+' 棵，收进园子了',3600),calm?0:1200)}if(!first&&!b0&&S.bench&&S.bench!=='lost'&&!calm)celebrate(120)}
 async function call(path,body){const r=await fetch('/api/'+path,{method:body?'POST':'GET',headers:{'X-Key':K_,'Content-Type':'application/json'},body:body&&JSON.stringify(body),signal:AbortSignal.timeout(4000)});if(!r.ok){const e=Error(r.status);if(r.status===400)e.tip=(await r.json()).err;throw e}return r.json()}
 async function send(path,body,local){if(!NET){say('要双击「双击打开」进来才能用。');return false}busy++;try{show(await call(path,body));say('');return true}catch(e){say(e.tip?e.tip+'。':'没记上，连不上电脑。看看电脑上的窗口关了没有，Wi-Fi 是不是同一个。');return false}finally{busy--}}
 // 钉在桌面上：Chrome、Edge 自带的置顶小窗，Windows 和苹果电脑都能用，不用装东西
@@ -181,23 +268,25 @@ function btn(t,text,f,id){const b=document.createElement('button');b.textContent
 const PC=/^(127\.0\.0\.1|localhost)$/.test(location.hostname);
 function tools(){const t=$('#top');t.innerHTML='';const ask=S.quiz.filter(e=>e.ask);
  if(ask.length)btn(t,ask[0].left?`答 ${ask[0].left} 道题，解锁${ask[0].tree}`:'有一道旧题，答对开金花',()=>quiz(ask[0]),'qz').className='hot';
- btn(t,S.garden.length?`园子 ${S.garden.length} 棵`:'园子',garden,'gb');
+ const gb=btn(t,S.garden.length?'':'园子',garden,'gb');if(S.garden.length){gb.className='has';S.garden.slice(0,WIDE.matches?2:4).forEach((g,i)=>{const m=new Image();m.alt='';gb.append(m);const k=picKey(g);if(pics.has(k))m.src=pics.get(k);else setTimeout(()=>{if(m.isConnected)m.src=photo(g)},80+i*60)});const n=document.createElement('i');n.textContent=`园子 ${S.garden.length} 棵`;gb.append(n)}
  const link=h=>{const a=document.createElement('a');a.href=h;a.target='_blank';a.textContent='一周工作台';t.append(a)};if(S.bench==='here')link('/bench/?k='+K_);else if(S.bench==='own'&&PC)link('http://127.0.0.1:8800/');
  if(WIDE.matches&&'documentPictureInPicture' in window&&NET)btn(t,pinned?'收起小窗':'钉在桌面上',pin,'pin')}
 // ===== 园子：一周一棵，点开看那周做完了什么 =====
-const pics=new Map(),md=d=>(+d.slice(5,7))+'月'+(+d.slice(8,10))+'日',span=w=>{if(!w)return'最早的一棵';const e=new Date(w+'T12:00');e.setDate(e.getDate()+6);return md(w)+' – '+(e.getMonth()+1)+'月'+e.getDate()+'日'};
+const pics=new Map(),picKey=g=>[g.sp,g.water,g.gold,g.tasks.join('/')].join(),md=d=>(+d.slice(5,7))+'月'+(+d.slice(8,10))+'日',span=w=>{if(!w)return'最早的一棵';const e=new Date(w+'T12:00');e.setDate(e.getDate()+6);return md(w)+' – '+(e.getMonth()+1)+'月'+e.getDate()+'日'};
 
-function photo(g){const id=[g.sp,g.water,g.gold].join();if(pics.has(id))return pics.get(id);const live=tree,was=cur,pc=potMat.color.getHex(),rt=world.rotation.y,hid=[can,dropM,floor],vis=hid.map(o=>o.visible),lv=size_(g.water,S.full);world.remove(live.G,live.lit);if(live.F)world.remove(live.F);if(burst)burst.m.visible=false;
- tree=build(SPECIES[g.sp]?g.sp:'樱花');const p=tree;if(p.F)world.remove(p.F);world.add(p.G,p.lit);potMat.color.set(p.K.pot);grow(lv);dress(p,lv,g.water,g.gold,S.full);hid.forEach(o=>o.visible=false);world.rotation.y=-.35;
- const pr=R.getPixelRatio();R.setPixelRatio(1);R.setSize(420,420,false);cam.aspect=1;cam.position.set(0,2.05,9.6);cam.lookAt(0,.86,0);cam.updateProjectionMatrix();R.render(scene,cam);const u=R.domElement.toDataURL('image/png');
- world.remove(p.G,p.lit);p.branches.forEach(q=>q.m.geometry.dispose());p.geo.dispose();p.gold.geometry.dispose();tree=live;world.add(live.G,live.lit);if(live.F)world.add(live.F);potMat.color.set(pc);hid.forEach((o,i)=>o.visible=vis[i]);if(burst)burst.m.visible=true;world.rotation.y=rt;R.setPixelRatio(pr);size();grow(was);pics.set(id,u);return u}
-function garden(){const v=$('#yard');v.innerHTML='';v.classList.add('on');const h=document.createElement('header'),n=S.garden.reduce((a,g)=>a+g.tasks.length,0);h.innerHTML='<h2>园子</h2><p></p>';h.children[1].textContent=S.garden.length?`${S.garden.length} 棵树`+(n?`，做完 ${n} 件事`:''):'这周的树，周一会收进来。';btn(h,'回去',()=>v.classList.remove('on')).className='bk';v.append(h);
+function photo(g){const id=picKey(g);if(pics.has(id))return pics.get(id);const live=tree,was=cur,pc=potMat.color.getHex(),rt=world.rotation.y,hid=[can,dropM,floor,sky],vis=hid.map(o=>o.visible),lv=size_(g.water,S.full);world.remove(live.G,live.lit);if(live.F)world.remove(live.F);if(burst)burst.m.visible=false;
+ tree=build(SPECIES[g.sp]?g.sp:'樱花');const p=tree;if(p.F)world.remove(p.F);world.add(p.G,p.lit);potMat.color.set(p.K.pot);sign(p.K);grow(lv);dress(p,lv,g.water,g.gold,S.full);lamps(p,1,0);hid.forEach(o=>o.visible=false);label(p,g.water,g.tasks,0);world.rotation.y=-.35;
+ const pr=R.getPixelRatio();R.setPixelRatio(1);R.setSize(600,600,false);cam.aspect=1;cam.position.set(0,2.05,9.6);cam.lookAt(0,.86,0);cam.updateProjectionMatrix();cam.updateMatrixWorld();world.updateMatrixWorld(true);tags(p,0,0);R.render(scene,cam);const u=R.domElement.toDataURL('image/png');
+ drop(p);world.remove(p.G,p.lit);p.branches.forEach(q=>q.m.geometry.dispose());p.geo.dispose();p.gold.geometry.dispose();tree=live;sign(live.K);world.add(live.G,live.lit);if(live.F)world.add(live.F);potMat.color.set(pc);hid.forEach((o,i)=>o.visible=vis[i]);if(burst)burst.m.visible=true;world.rotation.y=rt;R.setPixelRatio(pr);size();grow(was);pics.set(id,u);return u}
+function garden(){const v=$('#yard');v.innerHTML='';v.classList.add('on');const h=document.createElement('header'),n=S.garden.reduce((a,g)=>a+g.tasks.length,0);h.innerHTML='<h2>园子</h2><p></p>';h.children[1].textContent=S.garden.length?`${S.garden.length} 棵树`+(n?`，做完 ${n} 件事`:''):'长成一棵收一棵，没长成的周一收进来。';btn(h,'回去',()=>v.classList.remove('on')).className='bk';v.append(h);
  const shelf=document.createElement('div');shelf.className='shelf';v.append(shelf);S.garden.forEach((g,i)=>{const b=document.createElement('button');b.className='pot';b.innerHTML='<img alt=""><b></b><small></small>';b.children[1].textContent=span(g.week);b.children[2].textContent=g.sp+(g.tasks.length?` · ${g.tasks.length} 件`:'');b.onclick=()=>week(g);shelf.append(b);setTimeout(()=>{if(b.isConnected)b.children[0].src=photo(g)},30+i*40)})}
 function week(g){const c=card(span(g.week)),u=document.createElement('ol');if(g.tasks.length)g.tasks.forEach(t=>{const l=document.createElement('li');l.textContent=t;u.append(l)});c.append(u);if(!g.tasks.length){const p=document.createElement('p');p.textContent='那时候还没开始记每周做了什么。';c.append(p);return}
  const b=btn(c,'复制这一周做完的事',async()=>{const x=span(g.week)+' 做完 '+g.tasks.length+' 件：\n'+g.tasks.map((t,i)=>i+1+'. '+t).join('\n');let ok=true;try{await navigator.clipboard.writeText(x)}catch(e){const a=document.createElement('textarea');a.value=x;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}b.textContent=ok?'复制好了，可以拿去写周报':'没复制上，长按上面的字来复制'});b.className='go'}
 function card(title){const w=$('#card');w.innerHTML='';w.classList.add('on');const c=document.createElement('div'),h=document.createElement('h2');h.textContent=title;c.append(h);const x=btn(c,'×',shut);x.className='sh';x.setAttribute('aria-label','关上');w.append(c);return c}
 function shut(){$('#card').classList.remove('on')}
 $('#card').onclick=e=>{if(e.target===$('#card'))shut()};addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#card').classList.contains('on'))shut();else $('#yard').classList.remove('on')}});
+// ===== 长成一棵，收一棵 =====
+async function grown(){if(busy)return;const no=()=>{const p=document.createElement('p');p.className='q';p.textContent='把黑窗口关掉，再双击打开一次。';card('没收进去').append(p)};if(!S.crop)return no();if(!await send('harvest',{}))no()}
 // ===== 答题：答对解锁新树种，水还是只能靠做完事得到 =====
 function quiz(e){if(!e||!e.ask)return;const c=card(e.ask.again?'还记得吗':`第 ${e.all-e.left+1} 题，共 ${e.all} 题`),q=document.createElement('p');q.className='q';q.textContent=e.ask.q;c.append(q);
  e.ask.options.forEach((o,i)=>{const b=btn(c,o,async()=>{if(busy)return;busy++;let r;try{r=await call('answer',{id:e.ask.id,pick:i})}catch(x){y.textContent='没递出去，再点一次。';return}finally{busy--}
@@ -206,10 +295,10 @@ function quiz(e){if(!e||!e.ask)return;const c=card(e.ask.again?'还记得吗':`�
   if(r.open){btn(c,'种上'+r.open,async()=>{if(await send('tree',{sp:r.open})){shut();setTimeout(()=>celebrate(200),300)}}).className='go';y.textContent=r.why+' '+r.open+'解锁了。'}else if(r.gold)btn(c,'去看金花',shut).className='go';else btn(c,'下一题',()=>quiz(nx)).className='go'});b.className='op'});
  const y=document.createElement('p');y.className='why';y.setAttribute('role','status');c.append(y)}
 function draw(){tools();$('#sheet h1').firstChild.textContent=S.bench?'要做的事':'今天要做的';const ul=$('#list'),top=ul.scrollTop;ul.innerHTML='';S.tasks.forEach(t=>{const li=document.createElement('li');if(t.done)li.className='done';const c=document.createElement('button'),s=document.createElement('span'),x=document.createElement('button');c.className='c';c.textContent=t.done?'✓':'';c.setAttribute('aria-label',(t.done?'取消完成：':'完成：')+t.text);c.onclick=()=>send('done',{id:t.id,done:!t.done},()=>{t.done=!t.done});s.textContent=t.text;x.className='x';x.textContent='×';x.setAttribute('aria-label','删除：'+t.text);x.onclick=()=>send('delete',{id:t.id},()=>{S.tasks=S.tasks.filter(o=>o!==t)});const m=document.createElement('small');if(t.due){const n=new Date(),z=v=>String(v).padStart(2,'0'),td=n.getFullYear()+'-'+z(n.getMonth()+1)+'-'+z(n.getDate());m.textContent=t.due===td?'今天':t.due<td&&!t.done?'逾期':(+t.due.slice(5,7))+'月'+(+t.due.slice(8))+'日';if(m.textContent==='逾期')m.className='late'}li.append(c,s,m,x);ul.append(li)});ul.scrollTop=top;$('#n').textContent=`做完 ${S.tasks.filter(t=>t.done).length} 件`;
- const wb=$('#wb');wb.disabled=!S.drops;wb.textContent=S.drops?`浇水（还有 ${S.drops} 滴）`:'做完一件，得一滴水';
- const wd=S.today?(new Date(S.today+'T12:00').getDay()||7):0;$('#gd').textContent=wd?(wd===7?'今天周日，明天这棵树收进园子。':`这棵树长到周日，还有 ${7-wd} 天。`)+(S.bench==='off'&&PC?'工作台没开，双击「打开工作台」就有。':''):'';
+ const wb=$('#wb'),ripe=S.water>=S.full;wb.disabled=ripe?pour.length>0:!S.drops;wb.textContent=ripe?(pour.length?'长成中…':'长成了！收进园子'):S.drops?`浇水（还有 ${S.drops} 滴）`:'做完一件，得一滴水';if(!ripe){const g=document.createElement('small');g.id='goal';g.textContent=`再浇 ${S.full-S.water} 滴长成`;wb.append(g)}
+ const wd=S.today?(new Date(S.today+'T12:00').getDay()||7):0;const lit_=SPECIES[S.sp].lamp&&S.water?`亮了 ${Math.min(18,S.water)} 盏灯。`:'';$('#gd').textContent=wd?lit_+(wd===7?'今天周日，明天这棵树收进园子。':`这棵树长到周日，还有 ${7-wd} 天。`)+(S.bench==='off'&&PC?'工作台没开，双击「打开工作台」就有。':S.bench==='lost'?'找不到工作台的文件夹，看看它是不是挪了地方。':!S.bench&&NET?'还没接上工作台。':''):'';
  $('#pick').innerHTML='';for(const k in SPECIES){const b=document.createElement('button');b.textContent=k;if(k===S.sp)b.className='on';const L=S.locked.includes(k)&&S.quiz.find(e=>e.tree===k);if(L){b.className='lk';b.setAttribute('aria-label',k+'，答题解锁')}b.onclick=()=>L?quiz(L):send('tree',{sp:k});$('#pick').append(b)}}
-$('#wb').onclick=()=>send('water',{});
+$('#wb').onclick=()=>S.water>=S.full?grown():send('water',{});
 $('#lb').onclick=()=>{const o=document.documentElement.classList.toggle('open');$('#lb').textContent=o?'收起':'清单';if(window.webkit)webkit.messageHandlers.desk.postMessage(o?{top:.1,side:0,open:1}:{top:.56-.5*level()/MAX,side:.08})};
 $('#f').onsubmit=async e=>{e.preventDefault();const v=$('#i').value.trim();if(!v)return;if(await send('add',{text:v},()=>S.tasks.push({id:Date.now(),text:v,done:false}))){$('#i').value='';$('#list').scrollTop=1e6}};
 async function poll(){if(!busy)try{const s=await call('state');if(!busy){show(s);say('')}}catch(e){say('连不上电脑了，先别打勾。')}setTimeout(poll,700)}
