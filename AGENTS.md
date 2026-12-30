@@ -2,9 +2,10 @@
 
 ## 安装
 1. 放到用户桌面的 `AI成果/一周一棵树`。已经有这个文件夹就先停下来问，**绝不能覆盖里面的 `任务.db`**，那是用户的数据。
-2. 不用 pip 安装任何东西。需要 Python 3.9 以上；Windows 上 Hermes 自带的在 `%LOCALAPPDATA%\hermes\hermes-agent\venv\Scripts\python.exe`，启动文件会自己找。
-3. 装完先不接工作台，这是单独一步。用户说要接，再照下面「接上工作台」做。
-4. 让用户自己双击启动文件，不要替他在后台启动。
+2. 下载优先用 `git clone --depth 1`。没有 git 就下载 ZIP：苹果电脑用 `ditto -xk 压缩包 目标文件夹` 解压，**不要用 `unzip`**，它不认中文文件名，会漏文件或一直卡住；Windows 用 `Expand-Archive`。放好后核对：`树种.js`、`管理员.py`、`题库.json`、`skills/种新树/SKILL.md` 和两个「双击打开」都在，少一个就是没解压完整，重来。
+3. 不用 pip 安装任何东西。需要 Python 3.9 以上；Windows 上 Hermes 自带的在 `%LOCALAPPDATA%\hermes\hermes-agent\venv\Scripts\python.exe`，启动文件会自己找。
+4. 装完先不接工作台，这是单独一步。用户说要接，再照下面「接上工作台」做。
+5. 让用户自己双击启动文件，不要替他在后台启动。
 
 ## 接上工作台
 1. 找到用户的「一周工作台」文件夹，一般在桌面的 `AI成果/一周工作台`，里面要有 `index.html`。找不到就问，不要猜。
